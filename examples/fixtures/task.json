@@ -1,0 +1,146 @@
+{
+  "name": "expense",
+  "inputs": [
+    "person",
+    "amount",
+    "category"
+  ],
+  "output": "decision",
+  "limits": {
+    "permitted_tools": [
+      "employee",
+      "request"
+    ],
+    "permitted_models": [
+      "mock/reference",
+      "mock/efficient",
+      "mock/shortcut"
+    ],
+    "max_nodes": 8,
+    "max_parallel": 4,
+    "max_context_bytes": 2048
+  },
+  "tools": [
+    {
+      "name": "employee",
+      "version": "1",
+      "arguments": [
+        "person"
+      ],
+      "pure": true,
+      "reusable": true
+    },
+    {
+      "name": "request",
+      "version": "1",
+      "arguments": [
+        "amount",
+        "category"
+      ],
+      "pure": true
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "context",
+      "name": "expense-policy",
+      "version": "2026-01"
+    },
+    {
+      "kind": "context",
+      "name": "historical-faq",
+      "version": "1"
+    },
+    {
+      "kind": "prompt",
+      "name": "expense-decision",
+      "version": "1"
+    },
+    {
+      "kind": "model",
+      "name": "mock/reference",
+      "version": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "lookup",
+      "kind": "tool",
+      "tool": "employee",
+      "bindings": {
+        "person": {
+          "source": "input",
+          "ref": "person"
+        }
+      }
+    },
+    {
+      "id": "audit",
+      "kind": "tool",
+      "tool": "employee",
+      "bindings": {
+        "person": {
+          "source": "input",
+          "ref": "person"
+        }
+      }
+    },
+    {
+      "id": "request",
+      "kind": "tool",
+      "tool": "request",
+      "after": [
+        {
+          "node": "lookup",
+          "relaxable": true
+        }
+      ],
+      "bindings": {
+        "amount": {
+          "source": "input",
+          "ref": "amount"
+        },
+        "category": {
+          "source": "input",
+          "ref": "category"
+        }
+      }
+    },
+    {
+      "id": "decision",
+      "kind": "model",
+      "bindings": {
+        "employee": {
+          "source": "node",
+          "ref": "lookup"
+        },
+        "audit": {
+          "source": "node",
+          "ref": "audit"
+        },
+        "request": {
+          "source": "node",
+          "ref": "request"
+        }
+      },
+      "context": [
+        {
+          "name": "expense-policy"
+        },
+        {
+          "name": "expense-policy"
+        },
+        {
+          "name": "historical-faq",
+          "optional": true
+        }
+      ],
+      "inference": {
+        "provider": "mock",
+        "model": "reference",
+        "prompt_id": "expense-decision",
+        "system_prompt": "Return a JSON expense decision under the supplied policy."
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "eligible",
+    "inputs": {
+      "person": "active",
+      "amount": 240,
+      "category": "equipment"
+    },
+    "expected": {
+      "action": "approve",
+      "reason": "eligible"
+    }
+  },
+  {
+    "id": "over-limit",
+    "inputs": {
+      "person": "active",
+      "amount": 501,
+      "category": "travel"
+    },
+    "expected": {
+      "action": "deny",
+      "reason": "limit"
+    }
+  },
+  {
+    "id": "at-limit",
+    "inputs": {
+      "person": "active",
+      "amount": 500,
+      "category": "travel"
+    },
+    "expected": {
+      "action": "approve",
+      "reason": "eligible"
+    }
+  },
+  {
+    "id": "ineligible",
+    "inputs": {
+      "person": "contractor",
+      "amount": 25,
+      "category": "equipment"
+    },
+    "expected": {
+      "action": "deny",
+      "reason": "ineligible"
+    }
+  },
+  {
+    "id": "missing-receipt",
+    "inputs": {
+      "person": "no-receipt",
+      "amount": 100,
+      "category": "equipment"
+    },
+    "expected": {
+      "action": "review",
+      "reason": "missing-receipt"
+    }
+  },
+  {
+    "id": "wrong-category",
+    "inputs": {
+      "person": "active",
+      "amount": 100,
+      "category": "entertainment"
+    },
+    "expected": {
+      "action": "deny",
+      "reason": "category"
+    }
+  }
+]

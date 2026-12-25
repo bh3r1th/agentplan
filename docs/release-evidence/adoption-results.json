@@ -1,0 +1,69 @@
+{
+  "existing": {
+    "scenario": "LangChain Academy research graph with offline adapters",
+    "historical_runs": 3,
+    "historical_edges": [
+      [
+        "search_web",
+        "generate_answer"
+      ],
+      [
+        "search_wikipedia",
+        "generate_answer"
+      ]
+    ],
+    "approved": {
+      "name": "academy-research",
+      "version": 7
+    },
+    "changes": [
+      "deduplicate",
+      "reduce-context",
+      "enable-cache",
+      "select-model:mock/compact"
+    ],
+    "held_out_answer": "Pascal",
+    "retrieval_calls_per_run": {
+      "original": 2,
+      "managed": 1
+    },
+    "mean_mock_input_units": {
+      "original": 526.3333333333334,
+      "managed": 361.3333333333333
+    },
+    "mean_estimated_mock_cost_usd": {
+      "original": 0.0021853333333333334,
+      "managed": 0.00038133333333333335
+    }
+  },
+  "new": {
+    "scenario": "new declarative expense workflow",
+    "approval": {
+      "name": "expense",
+      "version": 8
+    },
+    "changes": [
+      "parallelize",
+      "deduplicate",
+      "reduce-context",
+      "enable-cache",
+      "select-model:mock/efficient"
+    ],
+    "result": {
+      "action": "approve",
+      "reason": "eligible"
+    },
+    "operations": {
+      "original": 4,
+      "approved": 3
+    },
+    "mean_mock_input_units": {
+      "original": 1074.5,
+      "approved": 352.5
+    },
+    "mean_estimated_mock_cost_usd": {
+      "original": 0.004927333333333334,
+      "approved": 0.0005098333333333333
+    }
+  }
+}

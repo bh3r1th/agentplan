@@ -1,0 +1,39 @@
+# Offline benchmark
+
+Run from the repository root. The command installs the locked dependencies, runs the vertical slice and writes the results and captured spans.
+
+```sh
+uv run --locked --extra test python -m examples.benchmark --repeats 5 \
+  --output benchmark-results.json --trace-output history-results.json
+```
+
+## Captured workload
+
+Six executions of the original serial agent produced 30 OpenTelemetry spans. Discovery recovered four operation nodes and four dependency edges. The trace showed two calls to the employee lookup per decision, a mean of 12.37 ms across those two spans, and 104 duplicate bytes in the 808 bytes of document context per run. The task contract established that the employee calls were equivalent and that the ordering edge from employee lookup to request lookup could be relaxed.
+
+The benchmark ran all nine candidate plans. Each candidate was compared against the baseline on all six fixtures over five repetitions, alternating execution order across pairs. Eligibility required exact-match quality of 1.0, zero per-case quality regression and a mean estimated cost at or below the baseline. Eligible reports were ranked by estimated cost, p95 latency, total token units and plan reference.
+
+## Measured results
+
+| Plan | Exact match | p95 wall time | Mean input / output units | Estimated cost per run |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline paired with the selected candidate | 100% | 41.33 ms | 1074.5 / 39.3 | $0.004927 |
+| Approved combined candidate, `expense:8` | 100% | 21.21 ms | 352.5 / 39.3 | $0.000510 |
+| Cheapest shortcut candidate | 83.3% | 41.00 ms | 352.5 / 38.3 | $0.000051 |
+
+The approved candidate parallelized independent lookups, removed a duplicate call, reduced context and substituted the efficient model. The cheapest candidate failed the missing-receipt case in every repetition. The execution guard refused a request to start the decision node before its dependencies completed.
+
+**Measurement basis.** Agent execution and elapsed times were measured locally. Tool and model delays were simulated. The deterministic mock counts UTF-8 bytes as token units and applies synthetic prices. Timing varies across machines and runs. Live Gemini metrics are unavailable because this run had no configured Gemini credentials.
+
+## Targeted versus full revalidation
+
+The expense limit changed from $500 to $350 and the policy document version changed from `2026-01` to `2026-02`. The registry invalidated `expense:8` and denied enforcement. The travel deployment referenced a different policy document.
+
+Both modes used refreshed baselines, the same fixture inputs and gates, and updated expected outcomes where the policy changed. Each pair executed both a baseline and a candidate. The full run reran the expense suite as well as the unrelated travel suite.
+
+| Mode | Deployments | Paired cases | Agent executions | Input / output units | Estimated aggregate cost | Measured wall time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Targeted | Expense | 30 | 60 | 42,810 / 2,300 | $0.162515 | 1.64 s |
+| Full | Expense and travel | 60 | 120 | 85,620 / 4,720 | $0.326230 | 2.87 s |
+
+Both modes passed all their cases and agreed on the affected expense plan. The targeted run approved `expense:12` and cleared the pending job for the deployed expense revision. The $500 expense changed from approval to denial. Two inputs held out from both validation runs confirmed approval at $349 and denial at $351.

@@ -1,0 +1,4246 @@
+{
+  "overhead": {
+    "candidate_count": 9,
+    "generation_ms": 2.6424780000411374,
+    "paired_attempts": 108,
+    "paired_validation_ms": 4919.773752000026,
+    "registration_and_approval_ms": 138.8206279999622,
+    "selected": {
+      "name": "expense",
+      "version": 8
+    },
+    "selection_ms": 1.9521120000263181,
+    "validation_work": {
+      "count_calls": 216,
+      "estimated_cost_usd": 0.7814604000000017,
+      "input_tokens": 197436,
+      "llm_calls": 216,
+      "output_tokens": 8472,
+      "peak_tool_concurrency": 3,
+      "provider_cached_tokens": 0,
+      "tool_calls": 588
+    }
+  },
+  "reports": [
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "parallelize"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "audit",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "audit",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "historical-faq",
+                "optional": true
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "reference",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 4,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 2
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 27.726253999958317,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.545850999980303,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.42307099995378,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.59144900002275,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.21597600000314,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.84790399996473,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.588029000038205,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.413832999992337,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.92454399999633,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.258278000000246,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.445786000010685,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.315685999975358,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 27.726253999958317,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 2
+        },
+        "candidate_digest": "f379f411d1ca991b983b8f3462b71d5e1d8b9ffa6992905d01ce423230497ec8",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 15.10959099999809,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 14.523475999965285,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 14.474738000046727,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 14.021496999987448,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 13.588596999966285,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 14.130219999969995,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 14.462960999992447,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 14.41874300002155,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 14.48574500000177,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 13.992558999973426,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 13.841386000024158,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 13.8722990000133,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 15.10959099999809,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "deduplicate"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [
+              {
+                "node": "lookup",
+                "relaxable": true
+              }
+            ],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "historical-faq",
+                "optional": true
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "reference",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 1,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 3
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 28.036630000030982,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.46686299999601,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.100037000025168,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.781514999981937,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 28.036630000030982,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.58954700001459,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.251683999987563,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.662401999999474,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.580658000000312,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.477849000002607,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.573170999995455,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.033716999961598,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.128459000005932,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 3
+        },
+        "candidate_digest": "f60fb15585eb1a64ef821899664ff67df77a3e13464f5ca7515f5c2eaab95bda",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 23.789747000023453,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 22.421457000007194,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 20.589736000033554,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 21.1725970000316,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 20.528352999974686,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 22.00048899999274,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 19.746665000013763,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 20.646997000028477,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 23.789747000023453,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 20.217111000022214,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 20.197340999970947,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 20.039846000031503,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 19.965914000010798,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "reduce-context"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "audit",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [
+              {
+                "node": "lookup",
+                "relaxable": true
+              }
+            ],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "audit",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "reference",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 1,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 4
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 29.269890999955805,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 25.94057799996108,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.281498000003012,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.335719000030622,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.55045199998085,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 28.866354999991017,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.494904000003316,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 29.269890999955805,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.20674100000997,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 25.895875000003343,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 27.163207000000966,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.246756000034566,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.405048999947667,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 4
+        },
+        "candidate_digest": "77b762629d4d61e95d0793ce17253fcf7d23ad1911c0c46571b959e5ed3dea69",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.002039333333333333,
+          "mean_input_tokens": 352.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 26.93577100001221,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.002048,
+            "input_tokens": 352,
+            "latency_ms": 26.52463300000818,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00194,
+            "input_tokens": 349,
+            "latency_ms": 26.661275000037676,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.002036,
+            "input_tokens": 349,
+            "latency_ms": 26.296464999973068,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.002044,
+            "input_tokens": 355,
+            "latency_ms": 26.668204000031892,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.002152,
+            "input_tokens": 354,
+            "latency_ms": 26.93577100001221,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.002016,
+            "input_tokens": 356,
+            "latency_ms": 26.36498900000106,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.002048,
+            "input_tokens": 352,
+            "latency_ms": 26.113110999972378,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00194,
+            "input_tokens": 349,
+            "latency_ms": 26.628930000015316,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.002036,
+            "input_tokens": 349,
+            "latency_ms": 26.148909000028198,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.002044,
+            "input_tokens": 355,
+            "latency_ms": 26.284122999982173,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.002152,
+            "input_tokens": 354,
+            "latency_ms": 26.44685100000288,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.002016,
+            "input_tokens": 356,
+            "latency_ms": 26.76540999999588,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "enable-cache"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": true,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": true,
+            "context": [],
+            "id": "audit",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [
+              {
+                "node": "lookup",
+                "relaxable": true
+              }
+            ],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "audit",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "historical-faq",
+                "optional": true
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "reference",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 1,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 5
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 28.188682000006793,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 25.948443000004318,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.19852800000899,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 28.188682000006793,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.29315699999779,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.540472000021964,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 27.245370000002822,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.262180000003355,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.79683200000227,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 27.295917000003556,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.67049799998722,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.562560999991547,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 27.459566999993967,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 5
+        },
+        "candidate_digest": "3939e637be1efaf7e87e01ae72eb9bfea8064bf461a96e4fb92349700706615f",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 21.337270000003628,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 21.285357000010663,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 19.652659000030326,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 20.667734000028304,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 19.928594000020894,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 20.290706999958275,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 21.14117600001464,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 20.188318999998955,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 20.950624000022344,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 21.201520000033725,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 20.636262000039096,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 20.91104499999119,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 21.337270000003628,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "parallelize",
+          "deduplicate",
+          "reduce-context",
+          "enable-cache"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": true,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "reference",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 4,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 6
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 30.95023299999866,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 27.191259999995054,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.366612999969675,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 27.8514710000195,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 28.55140199994821,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 30.95023299999866,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.080501000024015,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 30.72340900001791,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.91817799995988,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.627037000025666,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 27.07264100001794,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.288059000023623,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 28.434230000016214,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 6
+        },
+        "candidate_digest": "11109da79d14ee5be3b574e3e0e5103da73abe18d8e6c71a89d0151001e94b66",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.002039333333333333,
+          "mean_input_tokens": 352.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 16.17338099998733,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.002048,
+            "input_tokens": 352,
+            "latency_ms": 16.17338099998733,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00194,
+            "input_tokens": 349,
+            "latency_ms": 14.730031999988569,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.002036,
+            "input_tokens": 349,
+            "latency_ms": 13.933346999976948,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.002044,
+            "input_tokens": 355,
+            "latency_ms": 15.809482999998181,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.002152,
+            "input_tokens": 354,
+            "latency_ms": 14.783859000033317,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.002016,
+            "input_tokens": 356,
+            "latency_ms": 13.824678999981188,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.002048,
+            "input_tokens": 352,
+            "latency_ms": 14.91282800003546,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00194,
+            "input_tokens": 349,
+            "latency_ms": 14.098971000009897,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.002036,
+            "input_tokens": 349,
+            "latency_ms": 14.202516000011656,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.002044,
+            "input_tokens": 355,
+            "latency_ms": 15.244190000032631,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.002152,
+            "input_tokens": 354,
+            "latency_ms": 13.9014350000366,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.002016,
+            "input_tokens": 356,
+            "latency_ms": 15.14912799996182,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "select-model:mock/efficient"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/efficient",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "audit",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [
+              {
+                "node": "lookup",
+                "relaxable": true
+              }
+            ],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "audit",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "historical-faq",
+                "optional": true
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "efficient",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 1,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 7
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 27.906954000002315,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.48811299997078,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.906954000002315,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.49623600001405,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.45204499998499,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 27.571999999963737,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.896807000014178,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 27.406287000019347,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.82853100001148,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.80502899994508,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.445574999968358,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.612403999990875,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 27.073513000004823,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 7
+        },
+        "candidate_digest": "024fa429cb65d5c0a31496ab5bf0abadcfa9b83d9f874024fcc41d82d589f3f9",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.0012318333333333335,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 35.3488240000388,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.001234,
+            "input_tokens": 1074,
+            "latency_ms": 22.624403000008897,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.001207,
+            "input_tokens": 1071,
+            "latency_ms": 24.920008999970378,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.001231,
+            "input_tokens": 1071,
+            "latency_ms": 24.06575699995983,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.001233,
+            "input_tokens": 1077,
+            "latency_ms": 24.677595000014207,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00126,
+            "input_tokens": 1076,
+            "latency_ms": 25.229299000045557,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.001226,
+            "input_tokens": 1078,
+            "latency_ms": 22.390250000000833,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.001234,
+            "input_tokens": 1074,
+            "latency_ms": 22.64220399996475,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.001207,
+            "input_tokens": 1071,
+            "latency_ms": 23.155789999975696,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.001231,
+            "input_tokens": 1071,
+            "latency_ms": 23.149396000007982,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.001233,
+            "input_tokens": 1077,
+            "latency_ms": 22.415222999995876,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00126,
+            "input_tokens": 1076,
+            "latency_ms": 35.3488240000388,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.001226,
+            "input_tokens": 1078,
+            "latency_ms": 22.927272000003995,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": true,
+      "plan": {
+        "changes": [
+          "parallelize",
+          "deduplicate",
+          "reduce-context",
+          "enable-cache",
+          "select-model:mock/efficient"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/efficient",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": true,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "efficient",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 4,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 8
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 27.775626000050124,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.751820000015414,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.476475999970717,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.174362999995537,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 27.009978000023693,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 27.775626000050124,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.720457000010356,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.416522000033638,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.327003000038985,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 25.853130000029978,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.455523999970865,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.19261499995673,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 25.94142800001009,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 8
+        },
+        "candidate_digest": "573696d1527e1dd1b289de16a0c60f3d11216fbe68952ed8248faf503816e4c1",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.0005098333333333333,
+          "mean_input_tokens": 352.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 11.307154000007813,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.000512,
+            "input_tokens": 352,
+            "latency_ms": 11.307154000007813,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.000485,
+            "input_tokens": 349,
+            "latency_ms": 10.358282999959556,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.000509,
+            "input_tokens": 349,
+            "latency_ms": 9.623655999973835,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.000511,
+            "input_tokens": 355,
+            "latency_ms": 11.062391000052685,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.000538,
+            "input_tokens": 354,
+            "latency_ms": 9.704562000024453,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.000504,
+            "input_tokens": 356,
+            "latency_ms": 10.819486999992023,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.000512,
+            "input_tokens": 352,
+            "latency_ms": 10.479185000008329,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.000485,
+            "input_tokens": 349,
+            "latency_ms": 9.640901000011581,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.000509,
+            "input_tokens": 349,
+            "latency_ms": 9.509083000011742,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.000511,
+            "input_tokens": 355,
+            "latency_ms": 10.661658999993051,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.000538,
+            "input_tokens": 354,
+            "latency_ms": 10.888059000023986,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.000504,
+            "input_tokens": 356,
+            "latency_ms": 9.529328999974496,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": []
+      }
+    },
+    {
+      "passed": false,
+      "plan": {
+        "changes": [
+          "select-model:mock/shortcut"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/shortcut",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "audit",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [
+              {
+                "node": "lookup",
+                "relaxable": true
+              }
+            ],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "audit",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "expense-policy",
+                "optional": false
+              },
+              {
+                "name": "historical-faq",
+                "optional": true
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "shortcut",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 1,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 9
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 27.016402000015205,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 25.94899900003611,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.01027600002226,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 26.026168999976562,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.624697999977798,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.197367000008853,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 27.016402000015205,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.130375999969147,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.069159000030595,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 25.968254000019897,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 25.97112199998719,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 26.136481000037293,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.006930999983524,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 9
+        },
+        "candidate_digest": "9f1e9127c36b61a3377385b52d82127c96d48ea99637054f80ab82bdcc1e02b6",
+        "candidate_metrics": {
+          "mean_cost_usd": 0.00012278333333333335,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 38.333333333333336,
+          "mean_quality": 0.8333333333333334,
+          "p95_ms": 22.40193700004056,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.00012340000000000002,
+            "input_tokens": 1074,
+            "latency_ms": 21.93642899999304,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00012070000000000002,
+            "input_tokens": 1071,
+            "latency_ms": 21.92480200000091,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.0001231,
+            "input_tokens": 1071,
+            "latency_ms": 22.041446000002907,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.00012330000000000002,
+            "input_tokens": 1077,
+            "latency_ms": 21.795748000045023,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.0001236,
+            "input_tokens": 1076,
+            "latency_ms": 22.157981999953336,
+            "output_tokens": 40,
+            "quality": 0.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.0001226,
+            "input_tokens": 1078,
+            "latency_ms": 22.08199799997601,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.00012340000000000002,
+            "input_tokens": 1074,
+            "latency_ms": 22.367275999954472,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.00012070000000000002,
+            "input_tokens": 1071,
+            "latency_ms": 22.244436999983463,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.0001231,
+            "input_tokens": 1071,
+            "latency_ms": 22.16373100003466,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.00012330000000000002,
+            "input_tokens": 1077,
+            "latency_ms": 21.900155000025734,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.0001236,
+            "input_tokens": 1076,
+            "latency_ms": 22.137346000022262,
+            "output_tokens": 40,
+            "quality": 0.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.0001226,
+            "input_tokens": 1078,
+            "latency_ms": 22.40193700004056,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": [
+          "quality regression on case missing-receipt, repetition 1",
+          "quality regression on case missing-receipt, repetition 2",
+          "candidate mean quality below threshold"
+        ]
+      }
+    },
+    {
+      "passed": false,
+      "plan": {
+        "changes": [
+          "parallelize",
+          "deduplicate",
+          "reduce-context",
+          "enable-cache",
+          "select-model:mock/shortcut"
+        ],
+        "coverage_complete": true,
+        "dependencies": [
+          {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-01"
+          },
+          {
+            "kind": "context",
+            "name": "historical-faq",
+            "version": "1"
+          },
+          {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/reference",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "employee",
+            "version": "1"
+          },
+          {
+            "kind": "tool",
+            "name": "request",
+            "version": "1"
+          },
+          {
+            "kind": "model",
+            "name": "mock/shortcut",
+            "version": "1"
+          }
+        ],
+        "derived_from": {
+          "name": "expense",
+          "version": 1
+        },
+        "executable": true,
+        "fallback": null,
+        "inputs": [
+          "person",
+          "amount",
+          "category"
+        ],
+        "limits": {
+          "max_context_bytes": 2048,
+          "max_input_tokens_per_call": 4096,
+          "max_nodes": 8,
+          "max_output_tokens_per_call": 128,
+          "max_parallel": 4,
+          "permitted_models": [
+            "mock/efficient",
+            "mock/reference",
+            "mock/shortcut"
+          ],
+          "permitted_tools": [
+            "employee",
+            "request"
+          ]
+        },
+        "name": "expense",
+        "nodes": [
+          {
+            "after": [],
+            "bindings": {
+              "person": {
+                "ref": "person",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": true,
+            "context": [],
+            "id": "lookup",
+            "kind": "tool",
+            "tool": "employee"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "amount": {
+                "ref": "amount",
+                "source": "input",
+                "value": null
+              },
+              "category": {
+                "ref": "category",
+                "source": "input",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [],
+            "id": "request",
+            "kind": "tool",
+            "tool": "request"
+          },
+          {
+            "after": [],
+            "bindings": {
+              "audit": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "employee": {
+                "ref": "lookup",
+                "source": "node",
+                "value": null
+              },
+              "request": {
+                "ref": "request",
+                "source": "node",
+                "value": null
+              }
+            },
+            "cache": false,
+            "context": [
+              {
+                "name": "expense-policy",
+                "optional": false
+              }
+            ],
+            "id": "decision",
+            "inference": {
+              "max_input_tokens": 4096,
+              "max_output_tokens": 128,
+              "model": "shortcut",
+              "prompt_id": "expense-decision",
+              "provider": "mock",
+              "reusable": false,
+              "system_prompt": "Return a JSON expense decision under the supplied policy.",
+              "temperature": 0.0
+            },
+            "kind": "model"
+          }
+        ],
+        "output": "decision",
+        "parallelism": 4,
+        "schema_version": 1,
+        "tools": [
+          {
+            "arguments": [
+              "person"
+            ],
+            "name": "employee",
+            "pure": true,
+            "reusable": true,
+            "version": "1"
+          },
+          {
+            "arguments": [
+              "amount",
+              "category"
+            ],
+            "name": "request",
+            "pure": true,
+            "reusable": false,
+            "version": "1"
+          }
+        ],
+        "version": 10
+      },
+      "report": {
+        "baseline": {
+          "name": "expense",
+          "version": 1
+        },
+        "baseline_digest": "f47e4e1c748f3f92025d3b17f750b98b8ce913e519b3b8edd3604578dfe65930",
+        "baseline_metrics": {
+          "mean_cost_usd": 0.004927333333333334,
+          "mean_input_tokens": 1074.5,
+          "mean_output_tokens": 39.333333333333336,
+          "mean_quality": 1.0,
+          "p95_ms": 31.90999000003103,
+          "samples": 12
+        },
+        "baseline_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 25.804127000014887,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 26.026650000005702,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 25.952495000012732,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 26.041493000036553,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 27.250098000024536,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 31.39858100001902,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 0.004936,
+            "input_tokens": 1074,
+            "latency_ms": 26.737292000007074,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 0.004828,
+            "input_tokens": 1071,
+            "latency_ms": 27.11579599997549,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 0.004924,
+            "input_tokens": 1071,
+            "latency_ms": 31.90999000003103,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 0.004932,
+            "input_tokens": 1077,
+            "latency_ms": 27.076061000002483,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 0.00504,
+            "input_tokens": 1076,
+            "latency_ms": 29.941157999985535,
+            "output_tokens": 46,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 0.004904,
+            "input_tokens": 1078,
+            "latency_ms": 26.759680999987268,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "candidate": {
+          "name": "expense",
+          "version": 10
+        },
+        "candidate_digest": "59e6498b3d91f20835c1d8e90343a5b1bab21f7442a7091daa5860b103eb50b6",
+        "candidate_metrics": {
+          "mean_cost_usd": 5.0583333333333334e-05,
+          "mean_input_tokens": 352.5,
+          "mean_output_tokens": 38.333333333333336,
+          "mean_quality": 0.8333333333333334,
+          "p95_ms": 14.882333000002745,
+          "samples": 12
+        },
+        "candidate_samples": [
+          {
+            "case": "eligible",
+            "cost_usd": 5.1200000000000004e-05,
+            "input_tokens": 352,
+            "latency_ms": 9.697200999994493,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 4.85e-05,
+            "input_tokens": 349,
+            "latency_ms": 11.311965999993845,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 5.09e-05,
+            "input_tokens": 349,
+            "latency_ms": 9.830235999970682,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 5.11e-05,
+            "input_tokens": 355,
+            "latency_ms": 9.620893000032993,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 5.1399999999999996e-05,
+            "input_tokens": 354,
+            "latency_ms": 10.8320549999803,
+            "output_tokens": 40,
+            "quality": 0.0,
+            "repeat": 0
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 5.0400000000000005e-05,
+            "input_tokens": 356,
+            "latency_ms": 14.882333000002745,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 0
+          },
+          {
+            "case": "eligible",
+            "cost_usd": 5.1200000000000004e-05,
+            "input_tokens": 352,
+            "latency_ms": 10.410171999978957,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "over-limit",
+            "cost_usd": 4.85e-05,
+            "input_tokens": 349,
+            "latency_ms": 10.29477899999165,
+            "output_tokens": 34,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "at-limit",
+            "cost_usd": 5.09e-05,
+            "input_tokens": 349,
+            "latency_ms": 10.86330700002236,
+            "output_tokens": 40,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "ineligible",
+            "cost_usd": 5.11e-05,
+            "input_tokens": 355,
+            "latency_ms": 10.482690999992883,
+            "output_tokens": 39,
+            "quality": 1.0,
+            "repeat": 1
+          },
+          {
+            "case": "missing-receipt",
+            "cost_usd": 5.1399999999999996e-05,
+            "input_tokens": 354,
+            "latency_ms": 9.66946400001234,
+            "output_tokens": 40,
+            "quality": 0.0,
+            "repeat": 1
+          },
+          {
+            "case": "wrong-category",
+            "cost_usd": 5.0400000000000005e-05,
+            "input_tokens": 356,
+            "latency_ms": 10.724384000013742,
+            "output_tokens": 37,
+            "quality": 1.0,
+            "repeat": 1
+          }
+        ],
+        "case_inputs": {
+          "at-limit": "216c85762d3b62e553bc630e995000d3918552b618dfb47c38c3001ca4118ec3",
+          "eligible": "27dcbd793fa2c95a3a000b4b796c23e97a4b1f9fa74b2131578ee33fd5e17488",
+          "ineligible": "a406e13571a21d7577ab26e1196bc3016d6b48fde76a6ac0b3f53aaa54c6dc63",
+          "missing-receipt": "f5eb22fb8c08df84d80fd4d1630625c4975208ccf52491cd6c198de18549af01",
+          "over-limit": "c0bdf47754d02a20dd702319cf91148d2e7d8bf2274dafff026d003f254e5903",
+          "wrong-category": "ba7cf934b51e01421472e1e30e36c3c3025a7943ddd74abca2730352fd198774"
+        },
+        "expected_samples": 12,
+        "gates": {
+          "max_case_quality_drop": 0.0,
+          "max_mean_cost_ratio": 1.0,
+          "max_mean_cost_usd": null,
+          "max_p95_ms": null,
+          "max_p95_ratio": null,
+          "min_quality": 1.0
+        },
+        "runtime_versions": {
+          "context:expense-policy": "2026-01",
+          "context:historical-faq": "1",
+          "context:travel-policy": "2026-01",
+          "model:mock/efficient": "1",
+          "model:mock/reference": "1",
+          "model:mock/shortcut": "1",
+          "prompt:expense-decision": "1",
+          "tool:employee": "1",
+          "tool:request": "1"
+        },
+        "scorer_id": "exact-json-v1",
+        "suite_digest": "9330448475bd982c34e9716884c0f977f83872d3af379aad28495ca64867f96a",
+        "violations": [
+          "quality regression on case missing-receipt, repetition 1",
+          "quality regression on case missing-receipt, repetition 2",
+          "candidate mean quality below threshold"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+.venv/
+.venv-*/
+.uv-python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.duckdb
+*.duckdb.wal
+benchmark-results.json
+history-results.json
+
+.mypy_cache/

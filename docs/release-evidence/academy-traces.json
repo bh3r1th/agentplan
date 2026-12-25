@@ -1,0 +1,400 @@
+{
+  "spans": [
+    {
+      "name": "search_web",
+      "context": {
+        "trace_id": "0x29a32a9fba904c61a26a94fc86565226",
+        "span_id": "0x9e080676307cf170",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x96e61d1fcca9f27e",
+      "start_time": "2026-12-25T00:32:29.829104Z",
+      "end_time": "2026-12-25T00:32:29.829154Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_web",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "search_wikipedia",
+      "context": {
+        "trace_id": "0x29a32a9fba904c61a26a94fc86565226",
+        "span_id": "0xb904cc1212792323",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x96e61d1fcca9f27e",
+      "start_time": "2026-12-25T00:32:29.829845Z",
+      "end_time": "2026-12-25T00:32:29.829875Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_wikipedia",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "generate_answer",
+      "context": {
+        "trace_id": "0x29a32a9fba904c61a26a94fc86565226",
+        "span_id": "0xf8ff01995b0f89b4",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x96e61d1fcca9f27e",
+      "start_time": "2026-12-25T00:32:29.830942Z",
+      "end_time": "2026-12-25T00:32:29.831067Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "gen_ai.request.model": "reference",
+        "gen_ai.provider.name": "mock",
+        "agentplan.node.id": "generate_answer",
+        "agentplan.node.predecessors": [
+          "search_web",
+          "search_wikipedia"
+        ],
+        "gen_ai.usage.input_tokens": 547
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "agentplan.run",
+      "context": {
+        "trace_id": "0x29a32a9fba904c61a26a94fc86565226",
+        "span_id": "0x96e61d1fcca9f27e",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-25T00:32:29.825190Z",
+      "end_time": "2026-12-25T00:32:29.831587Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {},
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "search_web",
+      "context": {
+        "trace_id": "0x743f5e0d79772460209c10764101a50c",
+        "span_id": "0xba2797379ec1851f",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xa27ca166e9ea6e24",
+      "start_time": "2026-12-25T00:32:29.832712Z",
+      "end_time": "2026-12-25T00:32:29.832734Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_web",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "search_wikipedia",
+      "context": {
+        "trace_id": "0x743f5e0d79772460209c10764101a50c",
+        "span_id": "0xc24de6a2b01c72c0",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xa27ca166e9ea6e24",
+      "start_time": "2026-12-25T00:32:29.833084Z",
+      "end_time": "2026-12-25T00:32:29.833100Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_wikipedia",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "generate_answer",
+      "context": {
+        "trace_id": "0x743f5e0d79772460209c10764101a50c",
+        "span_id": "0x2e632eb9773251ad",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0xa27ca166e9ea6e24",
+      "start_time": "2026-12-25T00:32:29.833518Z",
+      "end_time": "2026-12-25T00:32:29.833594Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "gen_ai.request.model": "reference",
+        "gen_ai.provider.name": "mock",
+        "agentplan.node.id": "generate_answer",
+        "agentplan.node.predecessors": [
+          "search_web",
+          "search_wikipedia"
+        ],
+        "gen_ai.usage.input_tokens": 518
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "agentplan.run",
+      "context": {
+        "trace_id": "0x743f5e0d79772460209c10764101a50c",
+        "span_id": "0xa27ca166e9ea6e24",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-25T00:32:29.831626Z",
+      "end_time": "2026-12-25T00:32:29.833850Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {},
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "search_web",
+      "context": {
+        "trace_id": "0x1447c9232b5f231c7e001a61e81964a3",
+        "span_id": "0xf864f68c99121e0a",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x9935678e0d805353",
+      "start_time": "2026-12-25T00:32:29.834657Z",
+      "end_time": "2026-12-25T00:32:29.834675Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_web",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "search_wikipedia",
+      "context": {
+        "trace_id": "0x1447c9232b5f231c7e001a61e81964a3",
+        "span_id": "0xedd6e36eef0b850f",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x9935678e0d805353",
+      "start_time": "2026-12-25T00:32:29.834919Z",
+      "end_time": "2026-12-25T00:32:29.834933Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "TOOL",
+        "tool.name": "catalogue_search",
+        "agentplan.node.id": "search_wikipedia",
+        "agentplan.node.predecessors": []
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "generate_answer",
+      "context": {
+        "trace_id": "0x1447c9232b5f231c7e001a61e81964a3",
+        "span_id": "0x5db4c61024356fec",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": "0x9935678e0d805353",
+      "start_time": "2026-12-25T00:32:29.835265Z",
+      "end_time": "2026-12-25T00:32:29.835323Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {
+        "openinference.span.kind": "LLM",
+        "gen_ai.request.model": "reference",
+        "gen_ai.provider.name": "mock",
+        "agentplan.node.id": "generate_answer",
+        "agentplan.node.predecessors": [
+          "search_web",
+          "search_wikipedia"
+        ],
+        "gen_ai.usage.input_tokens": 514
+      },
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    },
+    {
+      "name": "agentplan.run",
+      "context": {
+        "trace_id": "0x1447c9232b5f231c7e001a61e81964a3",
+        "span_id": "0x9935678e0d805353",
+        "trace_state": "[]"
+      },
+      "kind": "SpanKind.INTERNAL",
+      "parent_id": null,
+      "start_time": "2026-12-25T00:32:29.833884Z",
+      "end_time": "2026-12-25T00:32:29.835835Z",
+      "status": {
+        "status_code": "UNSET"
+      },
+      "attributes": {},
+      "events": [],
+      "links": [],
+      "resource": {
+        "attributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.46.2",
+          "service.instance.id": "102bf452-8d4c-4824-8c93-bf03e7887398",
+          "service.name": "unknown_service:python"
+        },
+        "schema_url": ""
+      }
+    }
+  ]
+}

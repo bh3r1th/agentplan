@@ -1,0 +1,172 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "1111111111111111",
+              "name": "employee",
+              "startTimeUnixNano": "0",
+              "endTimeUnixNano": "500000",
+              "attributes": [
+                {
+                  "key": "openinference.span.kind",
+                  "value": {
+                    "stringValue": "TOOL"
+                  }
+                },
+                {
+                  "key": "tool.name",
+                  "value": {
+                    "stringValue": "employee"
+                  }
+                },
+                {
+                  "key": "agentplan.node.id",
+                  "value": {
+                    "stringValue": "lookup"
+                  }
+                },
+                {
+                  "key": "agentplan.node.predecessors",
+                  "value": {
+                    "arrayValue": {
+                      "values": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "2222222222222222",
+              "name": "employee",
+              "startTimeUnixNano": "1000000",
+              "endTimeUnixNano": "1500000",
+              "attributes": [
+                {
+                  "key": "openinference.span.kind",
+                  "value": {
+                    "stringValue": "TOOL"
+                  }
+                },
+                {
+                  "key": "tool.name",
+                  "value": {
+                    "stringValue": "employee"
+                  }
+                },
+                {
+                  "key": "agentplan.node.id",
+                  "value": {
+                    "stringValue": "audit"
+                  }
+                },
+                {
+                  "key": "agentplan.node.predecessors",
+                  "value": {
+                    "arrayValue": {
+                      "values": []
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "3333333333333333",
+              "name": "request",
+              "startTimeUnixNano": "2000000",
+              "endTimeUnixNano": "2500000",
+              "attributes": [
+                {
+                  "key": "openinference.span.kind",
+                  "value": {
+                    "stringValue": "TOOL"
+                  }
+                },
+                {
+                  "key": "tool.name",
+                  "value": {
+                    "stringValue": "request"
+                  }
+                },
+                {
+                  "key": "agentplan.node.id",
+                  "value": {
+                    "stringValue": "request"
+                  }
+                },
+                {
+                  "key": "agentplan.node.predecessors",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "lookup"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "spanId": "4444444444444444",
+              "name": "decision",
+              "startTimeUnixNano": "3000000",
+              "endTimeUnixNano": "3500000",
+              "attributes": [
+                {
+                  "key": "openinference.span.kind",
+                  "value": {
+                    "stringValue": "LLM"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "reference"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "mock"
+                  }
+                },
+                {
+                  "key": "agentplan.node.id",
+                  "value": {
+                    "stringValue": "decision"
+                  }
+                },
+                {
+                  "key": "agentplan.node.predecessors",
+                  "value": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "stringValue": "lookup"
+                        },
+                        {
+                          "stringValue": "audit"
+                        },
+                        {
+                          "stringValue": "request"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

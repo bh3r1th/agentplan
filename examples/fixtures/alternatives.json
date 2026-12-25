@@ -1,0 +1,12 @@
+[
+  {
+    "provider": "mock",
+    "model": "efficient",
+    "version": "1"
+  },
+  {
+    "provider": "mock",
+    "model": "shortcut",
+    "version": "1"
+  }
+]
