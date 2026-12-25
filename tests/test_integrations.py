@@ -115,7 +115,10 @@ def test_parallel_execution_and_otel_replay(monkeypatch, candidates, cases, runt
 
 
 def test_gemini_adapter_sends_exact_counted_request_and_estimates_cost(monkeypatch, plan):
+    import pytest
+
     calls = []
+    output_count = 6
 
     def count_tokens(**kwargs):
         calls.append(kwargs)
@@ -126,7 +129,7 @@ def test_gemini_adapter_sends_exact_counted_request_and_estimates_cost(monkeypat
         return SimpleNamespace(
             text='{"action":"approve"}',
             usage_metadata=SimpleNamespace(
-                prompt_token_count=25, candidates_token_count=6, thoughts_token_count=2
+                prompt_token_count=25, candidates_token_count=output_count, thoughts_token_count=2
             ),
         )
 
@@ -148,3 +151,6 @@ def test_gemini_adapter_sends_exact_counted_request_and_estimates_cost(monkeypat
     assert response.usage.cost_usd == 82 / 1e6
     assert calls[0]["contents"] == calls[1]["contents"]
     assert calls[1]["config"].max_output_tokens == config.max_output_tokens
+    output_count = None
+    with pytest.raises(ValueError, match="output token usage"):
+        provider.generate(config, "{}", count)

@@ -155,6 +155,8 @@ def _prepare(
     plan = Plan.model_validate_json(plan.model_dump_json())
     inputs = json.loads(canonical(dict(inputs)))
     documents = _preflight(plan, inputs, runtime)
+    if plan.workload and not plan.workload.accepts(inputs):
+        raise PreflightError("workload shift outside revision eligibility")
     if evidence is not None:
         for name, fingerprint in _context_digests(runtime, _context_names(plan)).items():
             if name not in evidence:

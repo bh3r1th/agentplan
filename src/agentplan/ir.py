@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Mapping
 from typing import Annotated, Literal, Self
 
 import networkx as nx
@@ -130,6 +131,18 @@ class Limits(Artifact):
     max_context_bytes: Annotated[int, Field(ge=0)] = 65536
 
 
+class Workload(Artifact):
+    """Routing eligibility, separate from non-negotiable resource limits."""
+
+    max_bytes: Positive
+    categories: dict[Name, tuple[str, ...]] = Field(default_factory=dict)
+
+    def accepts(self, inputs: Mapping[str, JsonValue]) -> bool:
+        return len(canonical(inputs).encode()) <= self.max_bytes and all(
+            inputs.get(key) in values for key, values in self.categories.items()
+        )
+
+
 class Plan(Artifact):
     schema_version: Literal[1] = 1
     name: Name
@@ -143,6 +156,7 @@ class Plan(Artifact):
     executable: bool = True
     limits: Limits = Field(default_factory=Limits)
     parallelism: Positive = 1
+    workload: Workload | None = None
     fallback: PlanRef | None = None
     derived_from: PlanRef | None = None
     changes: tuple[str, ...] = ()
@@ -154,6 +168,8 @@ class Plan(Artifact):
     @property
     def fingerprint(self) -> str:
         data = self.model_dump(mode="json")
+        if self.workload is None:  # Preserve fingerprints of existing schema-v1 plans.
+            del data["workload"]
         for key in ("permitted_tools", "permitted_models"):
             data["limits"][key].sort()
         return digest(data)
@@ -179,6 +195,10 @@ class Plan(Artifact):
             raise ValueError("parallelism exceeds the plan limit")
         if len(ids) > self.limits.max_nodes:
             raise ValueError("node limit exceeded")
+        if self.workload and any(
+            key not in self.inputs or not values for key, values in self.workload.categories.items()
+        ):
+            raise ValueError("workload categories require declared inputs and nonempty values")
         if len(set(self.inputs)) != len(self.inputs):
             raise ValueError("duplicate plan input")
         graph = self.graph()

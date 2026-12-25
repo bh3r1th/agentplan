@@ -13,6 +13,7 @@ from agentplan.ir import (
     Positive,
     ToolSpec,
     Version,
+    Workload,
 )
 
 
@@ -26,6 +27,7 @@ class Task(Artifact):
     dependencies: tuple[Dependency, ...] = ()
     limits: Limits = Field(default_factory=Limits)
     parallelism: Positive = 1
+    workload: Workload | None = None
     fallback: PlanRef | None = None
     coverage_complete: bool = True
 

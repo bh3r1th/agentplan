@@ -2,11 +2,9 @@
 
 See the [independent v0.1.0 release review](../RELEASE_READINESS.md) for the current release verdict.
 
-## Publication blocker
+## Historical review
 
-The configured distribution name `agentplan` is already used by a separate PyPI project. The public index returned version 0.9.0 and listed `fraction12/agentplan` as its source repository. A maintainer must choose and verify an available distribution name, or establish legitimate publishing access to the existing name. The Python import and CLI can retain their current names if the project chooses a different distribution name. [Existing PyPI project](https://pypi.org/project/agentplan/)
-
-The current build is for local verification. Install by file path. A bare index install of `agentplan` reaches the other project.
+These measurements predate the distribution rename to `agentplan-aepm` and workload monitoring. The original `agentplan` distribution belongs to another PyPI project.
 
 ## Adoption evidence
 
@@ -47,7 +45,3 @@ Timing was measured again after the admission changes. On ordinary inputs, Full 
 Live-provider behavior is unverified. Gemini coverage uses a mocked SDK, and the adoption examples run without external credentials. Hosting a tool safely still requires appropriate sandboxing, permissions and timeouts. Tool and model versions are contracts supplied by the host. Unannounced workload drift still needs its own evaluation signal. The package's first release supports bounded DAGs and a single approved preflight fallback.
 
 [Integration guide](integration.md) · [Public API and CLI](api.md) · [Archived comparative study](evaluation.md) · [Release notes](releases/0.1.0.md)
-
-## Release decision
-
-The scoped offline v0.1.0 candidate passed the local release checks. Public publication is blocked by the PyPI name collision and requires a maintainer decision and authorization. Hosted CI and live-provider qualification also remain unobserved. No PyPI upload, GitHub tag or public release was created.

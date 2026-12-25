@@ -106,9 +106,9 @@ class GeminiProvider:
         metadata = result.usage_metadata
         if result.text is None or metadata is None or metadata.prompt_token_count is None:
             raise ValueError("Gemini did not return JSON text and token usage")
-        output_tokens = (metadata.candidates_token_count or 0) + (
-            metadata.thoughts_token_count or 0
-        )
+        if metadata.candidates_token_count is None:
+            raise ValueError("Gemini did not report output token usage")
+        output_tokens = metadata.candidates_token_count + (metadata.thoughts_token_count or 0)
         usage = self.prices[config.model].usage(metadata.prompt_token_count, output_tokens)
         import json
 

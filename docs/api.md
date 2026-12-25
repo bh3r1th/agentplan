@@ -34,3 +34,16 @@ Commands emit JSON on successful execution. Validation also emits a JSON report 
 | `compare` | Prints a stored report's paired metrics and differences |
 
 Use `NAME:VERSION` for stored plan references. Set `--registry` to the same DuckDB file across commands. Runtime factories are Python imports specified as `MODULE:FUNCTION`. Only use factories you trust to execute as your process. The [integration guide](integration.md) shows how those bindings are declared.
+
+## Workload eligibility and monitoring
+
+Set `Task.workload` or `Plan.workload` before qualification. For example, `Workload(max_bytes=512, categories={"category": ("equipment", "travel", "entertainment")})` checks the byte length of the entire canonical JSON input (sorted keys, compact separators and ASCII escapes) and exact string membership. Both checks run before dispatch, including during validation. Existing plans without this field preserve their fingerprints. This routing rule is independent of hard tool, context and token limits. A small input can still produce a large tool result.
+
+A profiled primary needs an explicitly profiled, independently approved fallback for preflight rerouting. Give the fallback its own reviewed eligibility range. Both revisions must pass the primary suite and gates. Additional categories still need operational testing. A failed fallback stops the request. There is no retry after dispatch.
+
+Only trusted monitors should call the following methods. Normal enforcement never invalidates a deployment.
+
+- `registry.observe_workload(ref, inputs)` checks a representative sample against the revision profile.
+- `registry.observe_window(ref, "person", reference, recent, threshold=0.5)` compares two nonempty sequences of input mappings using categorical total variation (half the sum of absolute frequency differences). A distance at or above the threshold selects the first recent sample in the category with the largest gain. Choose representative windows and a threshold appropriate to the deployment. This heuristic has no statistical significance guarantee.
+
+A detected shift invalidates that revision and queues a targeted job keyed by the sample digest. Repeating a pending sample is idempotent. Retain the inputs and expected outputs securely outside the registry. Qualify a newer eligible revision using fresh evidence, original fixture inputs, and each pending representative input with a reviewed label. Use `registry.record(report, approve=True, revalidates=ref)`. See [the executable example](../experiments/workload_shift.py).

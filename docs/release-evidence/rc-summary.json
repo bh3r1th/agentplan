@@ -1,0 +1,1383 @@
+{
+  "ablation_generation_ms": {
+    "context": 3.0852160000449658,
+    "context_inference": 6.270964999998796,
+    "harness": 9.506818000033945,
+    "harness_context": 8.309617999998409,
+    "harness_inference": 9.989249999989624,
+    "inference": 1.7393200000128672
+  },
+  "comparative": {
+    "all": {
+      "context": {
+        "attempt_p50_ms": 27.151484999990316,
+        "attempt_p95_ms": 30.692554000040673,
+        "attempts": 168,
+        "completed_p50_ms": 27.25364600001967,
+        "completed_p95_ms": 30.75156799997103,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.319284,
+        "total_input_tokens": 54117,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 504,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "context_inference": {
+        "attempt_p50_ms": 23.060392999980195,
+        "attempt_p95_ms": 27.270448000024317,
+        "attempts": 168,
+        "completed_p50_ms": 23.105365999981586,
+        "completed_p95_ms": 27.85240899999053,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.079821,
+        "total_input_tokens": 54117,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 504,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "executor_baseline": {
+        "attempt_p50_ms": 27.034362999984296,
+        "attempt_p95_ms": 30.25297499999624,
+        "attempts": 168,
+        "completed_p50_ms": 27.103925999995226,
+        "completed_p95_ms": 30.420921000029466,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.764036,
+        "total_input_tokens": 165305,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 504,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "full_agentplan": {
+        "attempt_p50_ms": 16.915469999958077,
+        "attempt_p95_ms": 22.996363000004294,
+        "attempts": 168,
+        "completed_p50_ms": 17.065871999989213,
+        "completed_p95_ms": 22.996363000004294,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.079821,
+        "total_input_tokens": 54117,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness": {
+        "attempt_p50_ms": 14.996875000008458,
+        "attempt_p95_ms": 18.61841199996661,
+        "attempts": 168,
+        "completed_p50_ms": 15.076218999979574,
+        "completed_p95_ms": 18.777029999967,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.764036,
+        "total_input_tokens": 165305,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness_context": {
+        "attempt_p50_ms": 14.562609999984488,
+        "attempt_p95_ms": 17.629969999973127,
+        "attempts": 168,
+        "completed_p50_ms": 14.735040999994453,
+        "completed_p95_ms": 17.768089000014697,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.319284,
+        "total_input_tokens": 54117,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness_inference": {
+        "attempt_p50_ms": 10.73607300003232,
+        "attempt_p95_ms": 14.933348999988993,
+        "attempts": 168,
+        "completed_p50_ms": 10.765875000004144,
+        "completed_p95_ms": 14.933348999988993,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.191009,
+        "total_input_tokens": 165305,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "inference": {
+        "attempt_p50_ms": 23.15637300000617,
+        "attempt_p95_ms": 26.733290999970905,
+        "attempts": 168,
+        "completed_p50_ms": 23.230626999975357,
+        "completed_p95_ms": 26.82249200000797,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.191009,
+        "total_input_tokens": 165305,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 504,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "joint": {
+        "attempt_p50_ms": 10.840829000017038,
+        "attempt_p95_ms": 13.881109999999808,
+        "attempts": 168,
+        "completed_p50_ms": 11.00564600000098,
+        "completed_p95_ms": 14.13071500002161,
+        "completion_rate": 0.9166666666666666,
+        "completions": 154,
+        "correct": 154,
+        "correctness": 0.9166666666666666,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.079821,
+        "total_input_tokens": 54117,
+        "total_llm_calls": 154,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6426,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "manual_static": {
+        "attempt_p50_ms": 9.25916299996743,
+        "attempt_p95_ms": 11.71127200001365,
+        "attempts": 168,
+        "completed_p50_ms": 9.25916299996743,
+        "completed_p95_ms": 11.71127200001365,
+        "completion_rate": 1.0,
+        "completions": 168,
+        "correct": 168,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 0.149793,
+        "total_input_tokens": 122017,
+        "total_llm_calls": 168,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6944,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 336,
+        "violations": {}
+      },
+      "original": {
+        "attempt_p50_ms": 24.80607899997267,
+        "attempt_p95_ms": 26.48281400001906,
+        "attempts": 168,
+        "completed_p50_ms": 24.80607899997267,
+        "completed_p95_ms": 26.48281400001906,
+        "completion_rate": 1.0,
+        "completions": 168,
+        "correct": 168,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 168,
+        "total_estimated_cost_usd": 1.084356,
+        "total_input_tokens": 243313,
+        "total_llm_calls": 168,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 6944,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 504,
+        "violations": {}
+      }
+    },
+    "ordinary": {
+      "context": {
+        "attempt_p50_ms": 27.25364600001967,
+        "attempt_p95_ms": 30.75156799997103,
+        "attempts": 84,
+        "completed_p50_ms": 27.25364600001967,
+        "completed_p95_ms": 30.75156799997103,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.171108,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      },
+      "context_inference": {
+        "attempt_p50_ms": 23.094149000030484,
+        "attempt_p95_ms": 27.85240899999053,
+        "attempts": 84,
+        "completed_p50_ms": 23.094149000030484,
+        "completed_p95_ms": 27.85240899999053,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.042777,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      },
+      "executor_baseline": {
+        "attempt_p50_ms": 27.110475000029055,
+        "attempt_p95_ms": 29.63883600000372,
+        "attempts": 84,
+        "completed_p50_ms": 27.110475000029055,
+        "completed_p95_ms": 29.63883600000372,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.4137,
+        "total_input_tokens": 90097,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      },
+      "full_agentplan": {
+        "attempt_p50_ms": 16.892686000005597,
+        "attempt_p95_ms": 21.00576599997339,
+        "attempts": 84,
+        "completed_p50_ms": 16.892686000005597,
+        "completed_p95_ms": 21.00576599997339,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.042777,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "harness": {
+        "attempt_p50_ms": 15.01588499996842,
+        "attempt_p95_ms": 18.024232000016127,
+        "attempts": 84,
+        "completed_p50_ms": 15.01588499996842,
+        "completed_p95_ms": 18.024232000016127,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.4137,
+        "total_input_tokens": 90097,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "harness_context": {
+        "attempt_p50_ms": 14.705106999997497,
+        "attempt_p95_ms": 18.47934699998177,
+        "attempts": 84,
+        "completed_p50_ms": 14.705106999997497,
+        "completed_p95_ms": 18.47934699998177,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.171108,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "harness_inference": {
+        "attempt_p50_ms": 10.675391000006584,
+        "attempt_p95_ms": 15.428224999993745,
+        "attempts": 84,
+        "completed_p50_ms": 10.675391000006584,
+        "completed_p95_ms": 15.428224999993745,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.103425,
+        "total_input_tokens": 90097,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "inference": {
+        "attempt_p50_ms": 23.175077000018973,
+        "attempt_p95_ms": 26.433542000006582,
+        "attempts": 84,
+        "completed_p50_ms": 23.175077000018973,
+        "completed_p95_ms": 26.433542000006582,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.103425,
+        "total_input_tokens": 90097,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      },
+      "joint": {
+        "attempt_p50_ms": 11.230816999955096,
+        "attempt_p95_ms": 13.881109999999808,
+        "attempts": 84,
+        "completed_p50_ms": 11.230816999955096,
+        "completed_p95_ms": 13.881109999999808,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.042777,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "manual_static": {
+        "attempt_p50_ms": 9.361570999999458,
+        "attempt_p95_ms": 11.71127200001365,
+        "attempts": 84,
+        "completed_p50_ms": 9.361570999999458,
+        "completed_p95_ms": 11.71127200001365,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.042777,
+        "total_input_tokens": 29449,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "original": {
+        "attempt_p50_ms": 24.797852999995484,
+        "attempt_p95_ms": 25.683694000008472,
+        "attempts": 84,
+        "completed_p50_ms": 24.797852999995484,
+        "completed_p95_ms": 25.683694000008472,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.4137,
+        "total_input_tokens": 90097,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3332,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      }
+    },
+    "shift": {
+      "context": {
+        "attempt_p50_ms": 26.946267000028,
+        "attempt_p95_ms": 29.662423999980092,
+        "attempts": 84,
+        "completed_p50_ms": 27.2439830000053,
+        "completed_p95_ms": 30.03617500002065,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.148176,
+        "total_input_tokens": 24668,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "context_inference": {
+        "attempt_p50_ms": 22.951061999947342,
+        "attempt_p95_ms": 27.090541999996276,
+        "attempts": 84,
+        "completed_p50_ms": 23.1689089999918,
+        "completed_p95_ms": 27.270448000024317,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.037044,
+        "total_input_tokens": 24668,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "executor_baseline": {
+        "attempt_p50_ms": 26.956390000009378,
+        "attempt_p95_ms": 30.902851999996983,
+        "attempts": 84,
+        "completed_p50_ms": 27.074256999981117,
+        "completed_p95_ms": 30.914395000024797,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.35033600000000004,
+        "total_input_tokens": 75208,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "full_agentplan": {
+        "attempt_p50_ms": 16.915469999958077,
+        "attempt_p95_ms": 24.62248599999839,
+        "attempts": 84,
+        "completed_p50_ms": 17.2168110000257,
+        "completed_p95_ms": 24.62248599999839,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.037044,
+        "total_input_tokens": 24668,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness": {
+        "attempt_p50_ms": 14.98732499999278,
+        "attempt_p95_ms": 19.101562000003014,
+        "attempts": 84,
+        "completed_p50_ms": 15.172919000008278,
+        "completed_p95_ms": 19.11023299999215,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.35033600000000004,
+        "total_input_tokens": 75208,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness_context": {
+        "attempt_p50_ms": 14.438038000037068,
+        "attempt_p95_ms": 17.44997000002968,
+        "attempts": 84,
+        "completed_p50_ms": 14.735040999994453,
+        "completed_p95_ms": 17.629969999973127,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.148176,
+        "total_input_tokens": 24668,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "harness_inference": {
+        "attempt_p50_ms": 10.751008999989153,
+        "attempt_p95_ms": 13.482556999974804,
+        "attempts": 84,
+        "completed_p50_ms": 10.953888000017287,
+        "completed_p95_ms": 13.15429400000312,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.08758400000000001,
+        "total_input_tokens": 75208,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "inference": {
+        "attempt_p50_ms": 23.03000200004135,
+        "attempt_p95_ms": 26.733290999970905,
+        "attempts": 84,
+        "completed_p50_ms": 23.230626999975357,
+        "completed_p95_ms": 26.916312000025755,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.08758400000000001,
+        "total_input_tokens": 75208,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "joint": {
+        "attempt_p50_ms": 10.558153000033599,
+        "attempt_p95_ms": 13.365270999997847,
+        "attempts": 84,
+        "completed_p50_ms": 10.634326000001693,
+        "completed_p95_ms": 14.13071500002161,
+        "completion_rate": 0.8333333333333334,
+        "completions": 70,
+        "correct": 70,
+        "correctness": 0.8333333333333334,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.037044,
+        "total_input_tokens": 24668,
+        "total_llm_calls": 70,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3094,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {
+          "token_limit": 14
+        }
+      },
+      "manual_static": {
+        "attempt_p50_ms": 9.14081600001282,
+        "attempt_p95_ms": 11.474985999996079,
+        "attempts": 84,
+        "completed_p50_ms": 9.14081600001282,
+        "completed_p95_ms": 11.474985999996079,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.107016,
+        "total_input_tokens": 92568,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3612,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 168,
+        "violations": {}
+      },
+      "original": {
+        "attempt_p50_ms": 24.815600000010818,
+        "attempt_p95_ms": 26.581996000004438,
+        "attempts": 84,
+        "completed_p50_ms": 24.815600000010818,
+        "completed_p95_ms": 26.581996000004438,
+        "completion_rate": 1.0,
+        "completions": 84,
+        "correct": 84,
+        "correctness": 1.0,
+        "correctness_given_completion": 1.0,
+        "total_count_calls": 84,
+        "total_estimated_cost_usd": 0.670656,
+        "total_input_tokens": 153216,
+        "total_llm_calls": 84,
+        "total_operation_cache_hits": 0,
+        "total_output_tokens": 3612,
+        "total_provider_cached_tokens": 0,
+        "total_tool_calls": 252,
+        "violations": {}
+      }
+    }
+  },
+  "environment": {
+    "live_provider_results": null,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "provider": "deterministic mock",
+    "python": "3.12.14",
+    "registry": "DuckDB in-memory"
+  },
+  "optimization": {
+    "candidate_count": 9,
+    "generation_ms": 3.5403549999841744,
+    "paired_attempts": 108,
+    "paired_validation_ms": 5087.319954000009,
+    "registration_and_approval_ms": 123.45208599998614,
+    "selected": {
+      "name": "expense",
+      "version": 8
+    },
+    "selection_ms": 1.0567440000386341,
+    "validation_work": {
+      "count_calls": 216,
+      "estimated_cost_usd": 0.7814604000000017,
+      "input_tokens": 197436,
+      "llm_calls": 216,
+      "output_tokens": 8472,
+      "peak_tool_concurrency": 3,
+      "provider_cached_tokens": 0,
+      "tool_calls": 588
+    }
+  },
+  "paired_latency": {
+    "context_minus_executor_baseline": {
+      "bootstrap_case_interval_ms": [
+        0.023539000011396638,
+        0.49067049997120193
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": 0.15732000005641567
+    },
+    "full_agentplan_minus_joint": {
+      "bootstrap_case_interval_ms": [
+        4.929379000031986,
+        6.152246999931776
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": 5.555414000014025
+    },
+    "full_agentplan_minus_manual_static": {
+      "bootstrap_case_interval_ms": [
+        6.728566000020919,
+        7.61538999998379
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": 7.1737020000171015
+    },
+    "harness_minus_executor_baseline": {
+      "bootstrap_case_interval_ms": [
+        -12.438978999966821,
+        -11.840077499982726
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": -12.1824994999713
+    },
+    "inference_minus_executor_baseline": {
+      "bootstrap_case_interval_ms": [
+        -4.048513499981254,
+        -3.4401219999722343
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": -3.8328285000091
+    },
+    "joint_minus_manual_static": {
+      "bootstrap_case_interval_ms": [
+        1.1841300000128285,
+        1.944785000034699
+      ],
+      "case_blocks": 12,
+      "complete_pairs": 84,
+      "median_ms": 1.6406880000090496
+    }
+  },
+  "parameters": {
+    "repeats": 7,
+    "resilience_repeats": 3,
+    "seed": 20260317,
+    "tuning_repeats": 2
+  },
+  "revalidation": {
+    "context_source": {
+      "full": {
+        "deployments": [
+          "expense",
+          "travel",
+          "equipment"
+        ],
+        "mean_completed_runs": 36,
+        "mean_estimated_cost_usd": 0.106998,
+        "mean_fixture_pairs": 18,
+        "mean_input_tokens": 25686,
+        "mean_llm_calls": 36,
+        "mean_output_tokens": 1404,
+        "mean_tool_calls": 90,
+        "p50_wall_ms": 740.1326940000104,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ]
+        ],
+        "repeats": 3
+      },
+      "targeted": {
+        "deployments": [
+          "expense"
+        ],
+        "mean_completed_runs": 12,
+        "mean_estimated_cost_usd": 0.032503,
+        "mean_fixture_pairs": 6,
+        "mean_input_tokens": 8562,
+        "mean_llm_calls": 12,
+        "mean_output_tokens": 460,
+        "mean_tool_calls": 30,
+        "p50_wall_ms": 227.5745559999791,
+        "qualified_per_repeat": [
+          [
+            "expense"
+          ],
+          [
+            "expense"
+          ],
+          [
+            "expense"
+          ]
+        ],
+        "repeats": 3
+      }
+    },
+    "model": {
+      "full": {
+        "deployments": [
+          "expense",
+          "travel",
+          "equipment"
+        ],
+        "mean_completed_runs": 60,
+        "mean_estimated_cost_usd": 0.190478,
+        "mean_fixture_pairs": 30,
+        "mean_input_tokens": 42810,
+        "mean_llm_calls": 60,
+        "mean_output_tokens": 2336,
+        "mean_tool_calls": 150,
+        "p50_wall_ms": 1235.2737889999617,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ]
+        ],
+        "repeats": 3
+      },
+      "targeted": {
+        "deployments": [
+          "expense",
+          "equipment"
+        ],
+        "mean_completed_runs": 48,
+        "mean_estimated_cost_usd": 0.148486,
+        "mean_fixture_pairs": 24,
+        "mean_input_tokens": 34248,
+        "mean_llm_calls": 48,
+        "mean_output_tokens": 1852,
+        "mean_tool_calls": 120,
+        "p50_wall_ms": 996.7766149999875,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "equipment"
+          ],
+          [
+            "expense",
+            "equipment"
+          ],
+          [
+            "expense",
+            "equipment"
+          ]
+        ],
+        "repeats": 3
+      }
+    },
+    "requirements": {
+      "full": {
+        "deployments": [
+          "expense",
+          "travel",
+          "equipment"
+        ],
+        "mean_completed_runs": 36,
+        "mean_estimated_cost_usd": 0.108528,
+        "mean_fixture_pairs": 18,
+        "mean_input_tokens": 26250,
+        "mean_llm_calls": 36,
+        "mean_output_tokens": 1416,
+        "mean_tool_calls": 90,
+        "p50_wall_ms": 757.5130309999736,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ]
+        ],
+        "repeats": 3
+      },
+      "targeted": {
+        "deployments": [
+          "expense"
+        ],
+        "mean_completed_runs": 12,
+        "mean_estimated_cost_usd": 0.034033,
+        "mean_fixture_pairs": 6,
+        "mean_input_tokens": 9126,
+        "mean_llm_calls": 12,
+        "mean_output_tokens": 472,
+        "mean_tool_calls": 30,
+        "p50_wall_ms": 264.0213970000218,
+        "qualified_per_repeat": [
+          [
+            "expense"
+          ],
+          [
+            "expense"
+          ],
+          [
+            "expense"
+          ]
+        ],
+        "repeats": 3
+      }
+    },
+    "tool_schema": {
+      "full": {
+        "deployments": [
+          "expense",
+          "travel",
+          "equipment"
+        ],
+        "mean_completed_runs": 36,
+        "mean_estimated_cost_usd": 0.10711799999999999,
+        "mean_fixture_pairs": 18,
+        "mean_input_tokens": 25686,
+        "mean_llm_calls": 36,
+        "mean_output_tokens": 1416,
+        "mean_tool_calls": 90,
+        "p50_wall_ms": 728.2303850000176,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ],
+          [
+            "expense",
+            "travel",
+            "equipment"
+          ]
+        ],
+        "repeats": 3
+      },
+      "targeted": {
+        "deployments": [
+          "expense",
+          "travel"
+        ],
+        "mean_completed_runs": 24,
+        "mean_estimated_cost_usd": 0.074615,
+        "mean_fixture_pairs": 12,
+        "mean_input_tokens": 17124,
+        "mean_llm_calls": 24,
+        "mean_output_tokens": 956,
+        "mean_tool_calls": 60,
+        "p50_wall_ms": 479.86138800001754,
+        "qualified_per_repeat": [
+          [
+            "expense",
+            "travel"
+          ],
+          [
+            "expense",
+            "travel"
+          ],
+          [
+            "expense",
+            "travel"
+          ]
+        ],
+        "repeats": 3
+      }
+    },
+    "workload_shift": {
+      "full": {
+        "deployments": [
+          "expense",
+          "travel",
+          "equipment"
+        ],
+        "mean_completed_runs": 96,
+        "mean_estimated_cost_usd": 0.28908599999999995,
+        "mean_fixture_pairs": 54,
+        "mean_input_tokens": 68490,
+        "mean_llm_calls": 96,
+        "mean_output_tokens": 4068,
+        "mean_tool_calls": 270,
+        "p50_wall_ms": 2156.796576999966,
+        "qualified_per_repeat": [
+          [],
+          [],
+          []
+        ],
+        "repeats": 3
+      },
+      "targeted": {
+        "deployments": [],
+        "mean_completed_runs": 0,
+        "mean_estimated_cost_usd": 0,
+        "mean_fixture_pairs": 0,
+        "mean_input_tokens": 0,
+        "mean_llm_calls": 0,
+        "mean_output_tokens": 0,
+        "mean_tool_calls": 0,
+        "p50_wall_ms": 0.00043200003574384027,
+        "qualified_per_repeat": [
+          [],
+          [],
+          []
+        ],
+        "repeats": 3
+      }
+    }
+  },
+  "transitions": [
+    {
+      "changes": [
+        {
+          "kind": "model",
+          "name": "mock/efficient",
+          "version": "2"
+        }
+      ],
+      "invalidation_ms": 34.98958400001584,
+      "jobs": [
+        {
+          "change": {
+            "kind": "model",
+            "name": "mock/efficient",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214735457468118,
+          "plan": {
+            "name": "equipment",
+            "version": 8
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "model",
+            "name": "mock/efficient",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214735457468118,
+          "plan": {
+            "name": "expense",
+            "version": 8
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        }
+      ],
+      "portfolio": [
+        "expense",
+        "travel",
+        "equipment"
+      ],
+      "publication_ms": 119.8647660000347,
+      "revision_preparation_ms_all_plans": 9.428551000041807,
+      "scenario": "model",
+      "target_selection_ms": 1.9352219999859699,
+      "targeted": [
+        "expense",
+        "equipment"
+      ]
+    },
+    {
+      "changes": [
+        {
+          "kind": "tool",
+          "name": "request",
+          "version": "2"
+        }
+      ],
+      "invalidation_ms": 58.90463200000795,
+      "jobs": [
+        {
+          "change": {
+            "kind": "tool",
+            "name": "request",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214743291180277,
+          "plan": {
+            "name": "expense",
+            "version": 1
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "tool",
+            "name": "request",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214743291180277,
+          "plan": {
+            "name": "expense",
+            "version": 8
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "tool",
+            "name": "request",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214743291180277,
+          "plan": {
+            "name": "travel",
+            "version": 1
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "tool",
+            "name": "request",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214743291180277,
+          "plan": {
+            "name": "travel",
+            "version": 6
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        }
+      ],
+      "portfolio": [
+        "expense",
+        "travel",
+        "equipment"
+      ],
+      "publication_ms": 85.97922499996002,
+      "revision_preparation_ms_all_plans": 6.046351000009054,
+      "scenario": "tool_schema",
+      "target_selection_ms": 4.1492249999919295,
+      "targeted": [
+        "expense",
+        "travel"
+      ]
+    },
+    {
+      "changes": [
+        {
+          "kind": "context",
+          "name": "expense-policy",
+          "version": "2026-02"
+        }
+      ],
+      "invalidation_ms": 41.258131000006415,
+      "jobs": [
+        {
+          "change": {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-02"
+          },
+          "invalidated_at_ns": 1798214747973018531,
+          "plan": {
+            "name": "expense",
+            "version": 1
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "context",
+            "name": "expense-policy",
+            "version": "2026-02"
+          },
+          "invalidated_at_ns": 1798214747973018531,
+          "plan": {
+            "name": "expense",
+            "version": 8
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        }
+      ],
+      "portfolio": [
+        "expense",
+        "travel",
+        "equipment"
+      ],
+      "publication_ms": 49.66713499999287,
+      "revision_preparation_ms_all_plans": 9.578801999964526,
+      "scenario": "context_source",
+      "target_selection_ms": 5.428289000008135,
+      "targeted": [
+        "expense"
+      ]
+    },
+    {
+      "changes": [
+        {
+          "kind": "prompt",
+          "name": "expense-decision",
+          "version": "2"
+        }
+      ],
+      "invalidation_ms": 60.85691099997348,
+      "jobs": [
+        {
+          "change": {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214751883386924,
+          "plan": {
+            "name": "expense",
+            "version": 1
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        },
+        {
+          "change": {
+            "kind": "prompt",
+            "name": "expense-decision",
+            "version": "2"
+          },
+          "invalidated_at_ns": 1798214751883386924,
+          "plan": {
+            "name": "expense",
+            "version": 8
+          },
+          "resolved_by": null,
+          "scope": "targeted"
+        }
+      ],
+      "portfolio": [
+        "expense",
+        "travel",
+        "equipment"
+      ],
+      "publication_ms": 68.74176999997417,
+      "revision_preparation_ms_all_plans": 10.035410999989836,
+      "scenario": "requirements",
+      "target_selection_ms": 2.92343000000983,
+      "targeted": [
+        "expense"
+      ]
+    },
+    {
+      "changes": [],
+      "invalidation_ms": 13.03029000001743,
+      "jobs": [],
+      "portfolio": [
+        "expense",
+        "travel",
+        "equipment"
+      ],
+      "publication_ms": 0.0006059999577701092,
+      "revision_preparation_ms_all_plans": 15.250231000038639,
+      "scenario": "workload_shift",
+      "target_selection_ms": 2.6736009999694943,
+      "targeted": []
+    }
+  ]
+}

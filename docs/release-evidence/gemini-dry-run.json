@@ -1,0 +1,16 @@
+{
+  "model": "gemini-example",
+  "live": false,
+  "max_generations": 24,
+  "max_counts": 24,
+  "estimated_upper_usd": "0.196608",
+  "budget_usd": "1",
+  "input_per_million": "1",
+  "output_per_million": "4",
+  "changes": [
+    "parallelize",
+    "deduplicate",
+    "reduce-context",
+    "enable-cache"
+  ]
+}

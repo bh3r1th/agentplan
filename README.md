@@ -6,7 +6,7 @@ AgentPlan manages versioned execution plans for AI agents. It borrows the baseli
 
 ## Quickstart
 
-From this checkout with Python 3.11 or later and uv, run either example without credentials. Use the checkout or its local wheel for installation. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
+From this checkout with Python 3.11 or later and uv, run either example without credentials. The distribution is `agentplan-aepm`. Use the checkout or install the local wheel in an isolated environment with `uv pip install dist/agentplan_aepm-0.1.0-py3-none-any.whl`. The import and CLI remain `agentplan`. Avoid co-installing the unrelated project. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
 
 ```sh
 uv run --locked python -m examples.quickstart
@@ -33,6 +33,8 @@ Run the full automated suite with `uv run --locked --all-extras python -m pytest
 ## Experimental evaluation
 
 The [experimental report](docs/evaluation.md) compares seven configurations on held-out workloads, measures the three optimization layers separately, and tests targeted versus full revalidation. It includes reproduction commands, raw results and comparison charts.
+
+See [workload eligibility and monitoring](docs/api.md#workload-eligibility-and-monitoring) for preflight routing and targeted revalidation with unchanged dependency versions. The [Gemini benchmark](docs/benchmark.md#opt-in-gemini-benchmark) defaults to a dry run.
 
 ## CLI workflow
 

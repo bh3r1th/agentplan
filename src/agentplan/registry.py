@@ -1,6 +1,8 @@
 """Embedded DuckDB plan registry with immutable artifacts and lifecycle transitions."""
 
-from collections.abc import Iterator, Mapping
+import json
+from collections import Counter
+from collections.abc import Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from pathlib import Path
 from threading import RLock
@@ -10,7 +12,7 @@ from typing import Literal
 import duckdb
 from pydantic import Field, JsonValue
 
-from agentplan.ir import Artifact, DependencyKind, Name, Plan, PlanRef, Version
+from agentplan.ir import Artifact, DependencyKind, Name, Plan, PlanRef, Version, canonical, digest
 from agentplan.runtime import (
     PreflightError,
     RunResult,
@@ -68,10 +70,19 @@ def refresh(plan: Plan, versions: Mapping[str, str], version: Version) -> Plan:
     return Plan.model_validate(data)
 
 
+class WorkloadShift(Artifact):
+    kind: Literal["workload"] = "workload"
+    version: str
+
+    @property
+    def key(self) -> str:
+        return f"workload:{self.version}"
+
+
 class Revalidation(Artifact):
     plan: PlanRef
     scope: Literal["targeted", "broad"]
-    change: Change
+    change: Change | WorkloadShift
     resolved_by: PlanRef | None = None
     invalidated_at_ns: int = Field(default=0, ge=0)
 
@@ -297,6 +308,10 @@ class Registry:
                                     f"requalification relaxed the approved gate: {field}"
                                 )
                     for job in jobs:
+                        if isinstance(job.change, WorkloadShift) and (
+                            job.change.version not in report.case_inputs.values()
+                        ):
+                            raise ValueError("requalification must cover shifted workload input")
                         version = versions.get(job.change.key)
                         if version is not None and version != job.change.version:
                             raise ValueError(f"revalidation must account for {job.change.key}")
@@ -380,6 +395,74 @@ class Registry:
                         jobs[key] = job
         return tuple(jobs.values())
 
+    def observe_workload(
+        self, ref: PlanRef, inputs: Mapping[str, JsonValue]
+    ) -> Revalidation | None:
+        """Trusted monitor signal. Keep only a digest and target this deployment."""
+        return self._observe(ref, inputs, outside_only=True)
+
+    def observe_window(
+        self,
+        ref: PlanRef,
+        field: str,
+        reference: Sequence[Mapping[str, JsonValue]],
+        recent: Sequence[Mapping[str, JsonValue]],
+        *,
+        threshold: float,
+    ) -> Revalidation | None:
+        """Target a deployment when categorical total variation reaches the threshold."""
+        if not reference or not recent or not 0 < threshold <= 1:
+            raise ValueError("nonempty windows and a threshold in (0, 1] required")
+        keys = set(self.get(ref).plan.inputs)
+
+        def counts(rows: Sequence[Mapping[str, JsonValue]]) -> Counter[str]:
+            if any(set(row) != keys or not isinstance(row.get(field), str) for row in rows):
+                raise ValueError("expected matching inputs and a categorical string field")
+            return Counter(str(row[field]) for row in rows)
+
+        samples = [json.loads(canonical(dict(row))) for row in recent]
+        before, after = counts(reference), counts(samples)
+        # Positive probability gains sum to half the L1 distance.
+        gains = {
+            key: count * len(reference) - before[key] * len(samples) for key, count in after.items()
+        }
+        distance = sum(max(0, gain) for gain in gains.values()) / (len(reference) * len(samples))
+        if distance < threshold:
+            return None
+        category = max(gains, key=lambda key: gains[key])
+        representative = next(row for row in samples if row[field] == category)
+        return self._observe(ref, representative, outside_only=False)
+
+    def _observe(
+        self, ref: PlanRef, inputs: Mapping[str, JsonValue], *, outside_only: bool
+    ) -> Revalidation | None:
+        sample = json.loads(canonical(dict(inputs)))
+        with self._transaction():
+            entry = self.get(ref)
+            if not entry.approved_once or set(sample) != set(entry.plan.inputs):
+                raise ValueError("expected a deployed revision and matching input keys")
+            workload = entry.plan.workload
+            if outside_only and (workload is None or workload.accepts(sample)):
+                return None
+            change = WorkloadShift(version=digest(sample))
+            pending = [j for j in self.pending_revalidation() if j.plan == ref]
+            if any(j.change == change for j in pending):
+                return None
+            if entry.status != "approved" and not pending:
+                raise ValueError("deployment already superseded")
+            job = Revalidation(
+                plan=ref, change=change, scope="targeted", invalidated_at_ns=time_ns()
+            )
+            self.db.execute(
+                "INSERT INTO revalidation_v1 VALUES (?, ?, ?, ?)",
+                [ref.name, ref.version, change.key, job.model_dump_json()],
+            )
+            self.db.execute(
+                "UPDATE plans_v1 SET status='invalidated' WHERE name=? AND version=?",
+                [ref.name, ref.version],
+            )
+            return job
+
     def pending_revalidation(self) -> tuple[Revalidation, ...]:
         with self._lock:
             rows = self.db.execute(
@@ -400,6 +483,7 @@ class Registry:
     def enforce(self, ref: PlanRef, inputs: Mapping[str, JsonValue], runtime: Runtime) -> RunResult:
         """Admit an approved snapshot, then execute outside the registry transaction."""
         runtime = _snapshot(runtime)
+        inputs = json.loads(canonical(dict(inputs)))
 
         def admit(entry: Entry) -> _PreparedRun:
             if entry.status != "approved":
@@ -436,5 +520,7 @@ class Registry:
                     or not _fallback_passes(entry.report, fallback.report)
                 ):
                     raise PreflightError("explicit fallback lacks evidence under the primary gates")
+                if entry.plan.workload and fallback.plan.workload is None:
+                    raise PreflightError("explicit fallback requires workload eligibility")
                 prepared = admit(fallback)
         return _execute(prepared)

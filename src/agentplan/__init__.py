@@ -2,7 +2,7 @@
 
 from agentplan.compiler import Task, compile_task
 from agentplan.discovery import Discovery, discover
-from agentplan.ir import Plan, PlanRef
+from agentplan.ir import Plan, PlanRef, Workload
 from agentplan.optimize import ModelAlternative
 from agentplan.optimize import optimize as generate_candidates
 from agentplan.registry import Change, Registry, detect_changes, refresh
@@ -25,6 +25,7 @@ __all__ = [
     "RunResult",
     "Runtime",
     "Task",
+    "Workload",
     "__version__",
     "compile_task",
     "detect_changes",

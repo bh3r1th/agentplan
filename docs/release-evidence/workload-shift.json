@@ -1,0 +1,19 @@
+{
+  "ordinary": {
+    "correct": 12,
+    "fallback": 2,
+    "attempts": 12
+  },
+  "shift": {
+    "correct": 10,
+    "fallback": 0,
+    "refused": 2,
+    "tools_on_refusal": 0,
+    "generations_on_refusal": 0,
+    "attempts": 12
+  },
+  "targets": [
+    2
+  ],
+  "fallback_after_invalidation": 1
+}
