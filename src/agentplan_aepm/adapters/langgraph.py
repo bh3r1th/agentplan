@@ -5,9 +5,9 @@ from typing import TypedDict
 
 from pydantic import JsonValue
 
-from agentplan.ir import PlanRef
-from agentplan.registry import Registry
-from agentplan.runtime import Runtime
+from agentplan_aepm.ir import PlanRef
+from agentplan_aepm.registry import Registry
+from agentplan_aepm.runtime import Runtime
 
 
 class PlanState(TypedDict, total=False):

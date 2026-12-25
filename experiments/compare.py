@@ -6,10 +6,10 @@ from time import perf_counter
 
 from opentelemetry.trace import NoOpTracer
 
-from agentplan.ir import canonical
-from agentplan.optimize import optimize
-from agentplan.runtime import execute_candidate
-from agentplan.validation import Gates, select_best, validate
+from agentplan_aepm.ir import canonical
+from agentplan_aepm.optimize import optimize
+from agentplan_aepm.runtime import execute_candidate
+from agentplan_aepm.validation import Gates, select_best, validate
 from examples.policy_agent import historical_expense
 from experiments.measure import Meter, measure
 

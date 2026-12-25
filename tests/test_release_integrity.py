@@ -8,8 +8,8 @@ from threading import Event, Lock
 import pytest
 from conftest import FIXTURES
 
-from agentplan import Change, PreflightError, Registry, discover, validate
-from agentplan.ir import Plan
+from agentplan_aepm import Change, PreflightError, Registry, discover, validate
+from agentplan_aepm.ir import Plan
 from examples.adoption.academy_demo import demonstrate as adopt_academy
 from examples.quickstart import demonstrate as start_declarative
 
@@ -174,7 +174,7 @@ def test_invalidation_blocks_new_runs_while_an_admitted_run_finishes(plan, cases
 
 
 def test_concurrent_memoization_is_single_flight_and_run_local(plan, cases, runtime_config):
-    from agentplan import execute_candidate
+    from agentplan_aepm import execute_candidate
 
     data = plan.model_dump(mode="json")
     data["parallelism"] = 4

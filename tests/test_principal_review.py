@@ -7,9 +7,9 @@ import pytest
 from conftest import FIXTURES
 from pydantic import ValidationError
 
-from agentplan import Case, Change, Gates, PreflightError, Registry, discover, validate
-from agentplan.ir import Binding, Inference, Plan
-from agentplan.validation import exact_match
+from agentplan_aepm import Case, Change, Gates, PreflightError, Registry, discover, validate
+from agentplan_aepm.ir import Binding, Inference, Plan
+from agentplan_aepm.validation import exact_match
 
 
 def test_removing_required_data_producers_is_rejected(plan, cases, runtime_config):
@@ -39,7 +39,7 @@ def test_same_node_cannot_change_the_required_provider_binding(plan, cases, runt
 def test_deduplication_proves_reusable_alias_with_the_same_data(
     plan, candidates, cases, runtime_config
 ):
-    from agentplan.ir import PlanRef
+    from agentplan_aepm.ir import PlanRef
 
     candidate = next(value for value in candidates if value.changes == ("deduplicate",))
     evidence = validate(plan, candidate, cases, runtime_config)
@@ -160,7 +160,7 @@ def test_replay_rejects_failed_host_envelope_and_normalized_identity(plan):
 
 
 def test_optimizer_and_admission_preserve_effectful_dispatch_order():
-    from agentplan import Runtime, execute_candidate, generate_candidates
+    from agentplan_aepm import Runtime, execute_candidate, generate_candidates
 
     names = ("emit_b", "emit_a", "prepare_b", "prepare_a")
     baseline = Plan.model_validate(

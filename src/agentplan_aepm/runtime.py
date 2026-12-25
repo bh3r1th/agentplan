@@ -12,8 +12,8 @@ from opentelemetry import trace
 from opentelemetry.util.types import AttributeValue
 from pydantic import JsonValue
 
-from agentplan.ir import Artifact, ModelNode, Node, Plan, PlanRef, ToolNode, canonical, digest
-from agentplan.providers import Provider, Usage
+from agentplan_aepm.ir import Artifact, ModelNode, Node, Plan, PlanRef, ToolNode, canonical, digest
+from agentplan_aepm.providers import Provider, Usage
 
 Tool = Callable[[dict[str, JsonValue], tuple[str, ...]], JsonValue]
 tracer = trace.get_tracer("agentplan")

@@ -5,9 +5,9 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from agentplan.compiler import Task, compile_task
-from agentplan.optimize import ModelAlternative
-from agentplan.validation import Case
+from agentplan_aepm.compiler import Task, compile_task
+from agentplan_aepm.optimize import ModelAlternative
+from agentplan_aepm.validation import Case
 from examples.policy_agent import POLICY
 
 FIXTURES = Path(__file__).resolve().parents[1] / "examples" / "fixtures"

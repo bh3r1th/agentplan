@@ -5,10 +5,10 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from agentplan.compiler import Task, compile_task
-from agentplan.optimize import ModelAlternative, optimize
-from agentplan.registry import Registry
-from agentplan.validation import Case, Gates, select_best, validate
+from agentplan_aepm.compiler import Task, compile_task
+from agentplan_aepm.optimize import ModelAlternative, optimize
+from agentplan_aepm.registry import Registry
+from agentplan_aepm.validation import Case, Gates, select_best, validate
 from examples.policy_agent import runtime
 
 FIXTURES = Path(__file__).with_name("fixtures")

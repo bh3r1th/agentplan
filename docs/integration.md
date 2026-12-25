@@ -12,12 +12,12 @@ uv run --locked --extra langgraph --extra test python -m examples.adoption.acade
 The example adapts the independently authored LangChain Academy research agent at a pinned commit. The original source and MIT license are included under [the upstream snapshot](../examples/adoption/upstream/README.md). The adaptation keeps the question/answer state and the retrieval fan-out and answer fan-in. It supplies offline backends in place of the original service clients. Both offline retrieval adapters query the same versioned local catalogue, so their pure calls can be coalesced. Independently backed Wikipedia and web searches require separate tool identities and version declarations.
 
 1. Run the existing graph before enabling AgentPlan and capture its historical spans. Pass `--trace-output academy-traces.json` to save the example traces.
-2. Inspect the trace with `agentplan discover academy-traces.json --trace-id TRACE_ID`. Obtain the exact IDs from the input export. A replayable plan also needs a reviewed task contract containing the actual data bindings, versions and permissions.
+2. Inspect the trace with `agentplan-aepm discover academy-traces.json --trace-id TRACE_ID`. Obtain the exact IDs from the input export. A replayable plan also needs a reviewed task contract containing the actual data bindings, versions and permissions.
 3. Compile the contract and reconcile the trace with the resulting plan. Benchmark candidates against the verified baseline, then approve one using the registry. The example removes the duplicate catalogue call, drops optional source-index context and validates a compact mock model.
 4. Wrap the approved plan using `plan_node`. Translate the host's input and result fields at the boundary. The rest of the host still calls `graph.invoke({"question": ...})` and receives its answer in the same field. The example treats the intermediate context reducer as internal research state.
 
 ```python
-from agentplan.adapters.langgraph import plan_node
+from agentplan_aepm.adapters.langgraph import plan_node
 
 run_approved = plan_node(registry_path, approved_ref, runtime_factory)
 

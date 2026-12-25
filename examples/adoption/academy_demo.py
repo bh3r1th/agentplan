@@ -11,15 +11,15 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-from agentplan.adapters.langgraph import plan_node
-from agentplan.compiler import Task, compile_task
-from agentplan.discovery import discover
-from agentplan.ir import Inference, canonical
-from agentplan.optimize import ModelAlternative, optimize
-from agentplan.providers import MockProvider, Price
-from agentplan.registry import Registry
-from agentplan.runtime import Runtime
-from agentplan.validation import Case, Gates, select_best, validate
+from agentplan_aepm.adapters.langgraph import plan_node
+from agentplan_aepm.compiler import Task, compile_task
+from agentplan_aepm.discovery import discover
+from agentplan_aepm.ir import Inference, canonical
+from agentplan_aepm.optimize import ModelAlternative, optimize
+from agentplan_aepm.providers import MockProvider, Price
+from agentplan_aepm.registry import Registry
+from agentplan_aepm.runtime import Runtime
+from agentplan_aepm.validation import Case, Gates, select_best, validate
 from examples.adoption.academy_app import ANSWER_TEMPLATE, State, build_graph
 
 FACTS = {

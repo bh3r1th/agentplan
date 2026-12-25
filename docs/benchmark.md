@@ -40,7 +40,7 @@ Both modes passed all their cases and agreed on the affected expense plan. The t
 
 ## Opt-in Gemini benchmark
 
-From the checkout, preview the paired comparison without a key or network calls to Gemini. The model name and USD amounts below are illustrative.
+From the checkout, preview the three workflows without a key or network calls to Gemini. The model name and USD amounts below are illustrative.
 
 ```sh
 uv run --locked --extra gemini python -m experiments.gemini \
@@ -49,7 +49,15 @@ uv run --locked --extra gemini python -m experiments.gemini \
 
 For an authorized run, replace the example with an approved JSON-capable Gemini model, conservative USD rates per million input and output tokens (including thinking), and the approved total USD budget. Set `GEMINI_API_KEY` through a secret store and append `--live`. Use provider-side controls for a hard billing limit. The preflight calculation assumes count requests are free, token ceilings hold, and supplied rates cover all charges. It rejects insufficient estimates before creating the client. It cannot enforce the provider's invoice.
 
-Both arms use the same model and prompt on 12 synthetic ordinary held-out expenses. The candidate combines scheduling, deduplication, context reduction and caching. Arm order alternates. Each generation has limits of 4,096 input and 1,024 output tokens. The maximum is 24 counts and 24 generations. Live JSON includes paired samples, exact-match quality, latency, usage and estimated cost for successful calls. Failed calls may incur unreported charges. Gate failures exit nonzero. The [dry run](release-evidence/gemini-dry-run.json) contains no model results.
+The runner qualifies the original and candidate plans on six tuning fixtures first. It stops if qualification fails. For each of 12 separate held-out expenses it rotates the order of three workflows using the same model and prompt.
+
+| Workflow | Execution |
+| --- | --- |
+| Original | Serial harness with three tool calls and repeated context |
+| Manual static | Handwritten parallel lookups, two tool calls and one policy document |
+| AEPM | Approved optimized revision through `Registry.enforce`, including admission time |
+
+The ceiling covers 12 qualification and 36 held-out generations, with up to 48 count requests. Limits are 4,096 input and 1,024 output tokens per generation. The [dry run](release-evidence/gemini-dry-run.json) estimates $0.393216 with the example rates. No live requests were made. Live JSON separates qualification from per-case correctness, latency, usage and estimated cost. Failed calls may incur unreported charges. Any incorrect or incomplete case fails the run.
 
 ## Workload monitoring
 

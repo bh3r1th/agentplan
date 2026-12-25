@@ -2,7 +2,7 @@
 
 from pydantic import Field
 
-from agentplan.ir import (
+from agentplan_aepm.ir import (
     Artifact,
     Dependency,
     Limits,

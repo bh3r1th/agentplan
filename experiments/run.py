@@ -9,8 +9,8 @@ from pathlib import Path
 from random import Random
 from statistics import mean, median
 
-from agentplan.ir import canonical
-from agentplan.registry import Registry
+from agentplan_aepm.ir import canonical
+from agentplan_aepm.registry import Registry
 from examples.policy_agent import runtime
 from experiments.compare import CONTROLS, MAIN, evaluate, freeze, model_config
 from experiments.resilience import SCENARIOS, deployment_portfolio, guard_probes, scenario_run

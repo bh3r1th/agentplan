@@ -13,14 +13,14 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from pydantic import TypeAdapter
 
-from agentplan.cli import comparison
-from agentplan.compiler import Task, compile_task
-from agentplan.discovery import discover
-from agentplan.ir import Plan
-from agentplan.optimize import ModelAlternative, optimize
-from agentplan.registry import Registry, detect_changes, refresh
-from agentplan.runtime import ExecutionError, ExecutionState, PreflightError, Runtime
-from agentplan.validation import Case, Gates, Report, select_best, validate
+from agentplan_aepm.cli import comparison
+from agentplan_aepm.compiler import Task, compile_task
+from agentplan_aepm.discovery import discover
+from agentplan_aepm.ir import Plan
+from agentplan_aepm.optimize import ModelAlternative, optimize
+from agentplan_aepm.registry import Registry, detect_changes, refresh
+from agentplan_aepm.runtime import ExecutionError, ExecutionState, PreflightError, Runtime
+from agentplan_aepm.validation import Case, Gates, Report, select_best, validate
 from examples.policy_agent import POLICY, historical_expense, runtime
 
 FIXTURES = Path(__file__).with_name("fixtures")

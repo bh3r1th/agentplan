@@ -2,10 +2,10 @@ from dataclasses import replace
 
 import pytest
 
-from agentplan.ir import Plan
-from agentplan.registry import Change, Registry, detect_changes
-from agentplan.runtime import ExecutionError, PreflightError, execute_candidate
-from agentplan.validation import Gates, validate
+from agentplan_aepm.ir import Plan
+from agentplan_aepm.registry import Change, Registry, detect_changes
+from agentplan_aepm.runtime import ExecutionError, PreflightError, execute_candidate
+from agentplan_aepm.validation import Gates, validate
 
 
 def test_quality_gates_even_when_shortcut_is_cheaper(plan, candidates, cases, runtime_config):
@@ -156,7 +156,7 @@ def test_cost_gate_uses_reported_usage(plan, cases, runtime_config):
 
 
 def test_guard_blocks_undeclared_premature_duplicate_and_excess_dispatch(plan):
-    from agentplan.runtime import ExecutionState
+    from agentplan_aepm.runtime import ExecutionState
 
     state = ExecutionState(plan)
     for node in ("invented-tool", "decision", "request"):
@@ -179,7 +179,7 @@ def test_guard_blocks_undeclared_premature_duplicate_and_excess_dispatch(plan):
 def test_replacement_cannot_bypass_requalification_or_weaken_evidence(
     tmp_path, plan, cases, runtime_config
 ):
-    from agentplan.registry import refresh
+    from agentplan_aepm.registry import refresh
 
     key = "context:expense-policy"
     path = tmp_path / "current.duckdb"
@@ -239,7 +239,7 @@ def test_cannot_drop_mandatory_ordering(plan, cases, runtime_config):
 
 
 def test_selection_rejects_mismatched_suites_and_unpaired_evidence(plan, cases, runtime_config):
-    from agentplan.validation import select_best
+    from agentplan_aepm.validation import select_best
 
     report = validate(plan, plan, cases[:2], runtime_config)
     incomplete = report.model_copy(

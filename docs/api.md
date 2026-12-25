@@ -2,7 +2,7 @@
 
 ## Python
 
-The package root provides the stable v0.1 entry points. The schema types remain importable from `agentplan.ir`, the provider interface and implementations from `agentplan.providers`, and the optional graph adapter from `agentplan.adapters.langgraph`.
+The package root provides the experimental v0.1 entry points. The schema types remain importable from `agentplan_aepm.ir`, the provider interface and implementations from `agentplan_aepm.providers`, and the optional graph adapter from `agentplan_aepm.adapters.langgraph`.
 
 | API | Responsibility |
 | --- | --- |
@@ -20,7 +20,7 @@ Version identifiers are meaningful within your deployment. Bump a tool, model, p
 
 ## CLI
 
-Commands emit JSON on successful execution. Validation also emits a JSON report on gate failure. Exit status 1 indicates a runtime, artifact or registry error. Exit status 2 indicates failed validation or invalid command syntax. Use `agentplan COMMAND --help` for positional arguments and options.
+Commands emit JSON on successful execution. Validation also emits a JSON report on gate failure. Exit status 1 indicates a runtime, artifact or registry error. Exit status 2 indicates failed validation or invalid command syntax. Use `agentplan-aepm COMMAND --help` for positional arguments and options.
 
 | Command | Result |
 | --- | --- |

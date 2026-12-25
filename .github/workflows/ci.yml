@@ -43,6 +43,8 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/agentplan-wheel/bin/python" --constraint "$RUNNER_TEMP/agentplan-constraints.txt" "${wheel}[langgraph,test,gemini]"
           uv pip check --python "$RUNNER_TEMP/agentplan-wheel/bin/python"
           cd "$RUNNER_TEMP"
-          "$RUNNER_TEMP/agentplan-wheel/bin/agentplan" --help
+          test ! -e "$RUNNER_TEMP/agentplan-wheel/bin/agentplan"
+          "$RUNNER_TEMP/agentplan-wheel/bin/python" -c 'import agentplan_aepm, importlib.util; assert agentplan_aepm.__version__; assert importlib.util.find_spec("agentplan") is None'
+          "$RUNNER_TEMP/agentplan-wheel/bin/agentplan-aepm" --help
           PYTHONPATH="$GITHUB_WORKSPACE" "$RUNNER_TEMP/agentplan-wheel/bin/python" -m examples.quickstart
           PYTHONPATH="$GITHUB_WORKSPACE" "$RUNNER_TEMP/agentplan-wheel/bin/python" -m examples.adoption.academy_demo

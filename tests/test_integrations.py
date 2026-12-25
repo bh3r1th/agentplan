@@ -11,14 +11,14 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from typer.testing import CliRunner
 
-from agentplan import runtime as runtime_module
-from agentplan.adapters.langgraph import PlanState, plan_node
-from agentplan.cli import app
-from agentplan.discovery import discover
-from agentplan.providers import GeminiProvider, Price
-from agentplan.registry import Registry
-from agentplan.runtime import execute_candidate
-from agentplan.validation import validate
+from agentplan_aepm import runtime as runtime_module
+from agentplan_aepm.adapters.langgraph import PlanState, plan_node
+from agentplan_aepm.cli import app
+from agentplan_aepm.discovery import discover
+from agentplan_aepm.providers import GeminiProvider, Price
+from agentplan_aepm.registry import Registry
+from agentplan_aepm.runtime import execute_candidate
+from agentplan_aepm.validation import validate
 
 
 def test_cli_lifecycle(tmp_path):

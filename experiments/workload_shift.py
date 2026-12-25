@@ -3,7 +3,7 @@
 import json
 from collections import Counter
 
-from agentplan import PreflightError, Registry, Workload, validate
+from agentplan_aepm import PreflightError, Registry, Workload, validate
 from examples.policy_agent import runtime
 from experiments.measure import Meter
 from experiments.workloads import heldout, inputs

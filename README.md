@@ -1,12 +1,14 @@
 # AgentPlan
 
+Experimental open-source software for evaluating bounded agent workflows.
+
 See the [independent v0.1.0 release review](RELEASE_READINESS.md) for the current release verdict.
 
 AgentPlan manages versioned execution plans for AI agents. It borrows the baseline and approval workflow from SQL Plan Management. Evaluate changes to tool execution, context and model settings together, then enforce the revisions that satisfy quality and operational constraints.
 
 ## Quickstart
 
-From this checkout with Python 3.11 or later and uv, run either example without credentials. The distribution is `agentplan-aepm`. Use the checkout or install the local wheel in an isolated environment with `uv pip install dist/agentplan_aepm-0.1.0-py3-none-any.whl`. The import and CLI remain `agentplan`. Avoid co-installing the unrelated project. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
+From this checkout with Python 3.11 or later and uv, run either example without credentials. The distribution is `agentplan-aepm`. Use the checkout or install the local wheel in an isolated environment with `uv pip install dist/agentplan_aepm-0.1.0-py3-none-any.whl`. Import `agentplan_aepm` in Python and run `agentplan-aepm` in the shell. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
 
 ```sh
 uv run --locked python -m examples.quickstart
@@ -43,20 +45,20 @@ Activate the project environment and run the commands from the repository root. 
 ```sh
 source .venv/bin/activate
 
-agentplan discover examples/fixtures/trace.json
-agentplan compile examples/fixtures/task.json --registry demo.duckdb
-agentplan optimize expense:1 --alternatives examples/fixtures/alternatives.json --registry demo.duckdb
-agentplan explain expense:8 --registry demo.duckdb
+agentplan-aepm discover examples/fixtures/trace.json
+agentplan-aepm compile examples/fixtures/task.json --registry demo.duckdb
+agentplan-aepm optimize expense:1 --alternatives examples/fixtures/alternatives.json --registry demo.duckdb
+agentplan-aepm explain expense:8 --registry demo.duckdb
 
-PYTHONPATH=. agentplan validate expense:1 expense:8 examples/fixtures/cases.json \
+PYTHONPATH=. agentplan-aepm validate expense:1 expense:8 examples/fixtures/cases.json \
   --runtime examples.policy_agent:runtime --repeats 5 --approve --registry demo.duckdb
-agentplan compare expense:8 --registry demo.duckdb
+agentplan-aepm compare expense:8 --registry demo.duckdb
 
-PYTHONPATH=. agentplan enforce expense:8 examples/fixtures/input.json \
+PYTHONPATH=. agentplan-aepm enforce expense:8 examples/fixtures/input.json \
   --runtime examples.policy_agent:runtime --registry demo.duckdb
 
-agentplan invalidate examples/fixtures/change.json --registry demo.duckdb
-agentplan invalidate --registry demo.duckdb
+agentplan-aepm invalidate examples/fixtures/change.json --registry demo.duckdb
+agentplan-aepm invalidate --registry demo.duckdb
 ```
 
 In a fresh registry, `expense:8` is the combined candidate using the efficient mock model. For an existing registry, use the candidate reference printed by `optimize`. Candidate revisions remain ineligible for enforced execution until `validate --approve` succeeds. Failed validation stores a rejected revision and exits with status 2.
@@ -69,12 +71,12 @@ In a fresh registry, `expense:8` is the combined candidate using the efficient m
 
 ## Integrate an agent
 
-Supply a `Runtime` with named tools (callables taking a JSON argument dictionary and a tuple of document strings), provider adapters, versioned documents and a deployment version manifest. A provider implements `count_input(config, payload)` and `generate(config, payload, input_tokens)`. Example implementations are in [providers.py](src/agentplan/providers.py) and [policy_agent.py](examples/policy_agent.py).
+Supply a `Runtime` with named tools (callables taking a JSON argument dictionary and a tuple of document strings), provider adapters, versioned documents and a deployment version manifest. A provider implements `count_input(config, payload)` and `generate(config, payload, input_tokens)`. Example implementations are in [providers.py](src/agentplan_aepm/providers.py) and [policy_agent.py](examples/policy_agent.py).
 
 Install the `gemini` extra to use `GeminiProvider` with the Gemini Developer API. Configure `GEMINI_API_KEY` through your deployment's secret store, pass a price table for the models you permit, and bind the adapter under the plan's provider name.
 
 ```python
-from agentplan.providers import GeminiProvider, Price
+from agentplan_aepm.providers import GeminiProvider, Price
 
 # Supply current prices in USD per million input and output tokens.
 provider = GeminiProvider(prices={model_name: Price(input_price, output_price)})
@@ -82,7 +84,7 @@ provider = GeminiProvider(prices={model_name: Price(input_price, output_price)})
 
 The adapter includes the plan prompt as a text prefix so Gemini counts the same content it later receives for generation. The generation call uses the plan's output limit. Costs are estimates based on returned usage and the supplied price table. Use a Gemini model that supports JSON responses and the requested token limits.
 
-The `langgraph` extra supports using [plan_node](src/agentplan/adapters/langgraph.py) as a `StateGraph` node. It accepts state under `plan_inputs` and returns a serialized result under `plan_result`. OpenTelemetry spans use the host application's tracer provider and exporter.
+The `langgraph` extra supports using [plan_node](src/agentplan_aepm/adapters/langgraph.py) as a `StateGraph` node. It accepts state under `plan_inputs` and returns a serialized result under `plan_result`. OpenTelemetry spans use the host application's tracer provider and exporter.
 
 ## Operational scope
 

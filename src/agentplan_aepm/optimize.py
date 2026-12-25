@@ -1,7 +1,15 @@
 """Generate independent and combined transformations for later validation."""
 
-from agentplan.ir import Artifact, Dependency, ModelNode, Plan, ProviderName, ToolNode, canonical
-from agentplan.validation import policy_violations
+from agentplan_aepm.ir import (
+    Artifact,
+    Dependency,
+    ModelNode,
+    Plan,
+    ProviderName,
+    ToolNode,
+    canonical,
+)
+from agentplan_aepm.validation import policy_violations
 
 
 class ModelAlternative(Artifact):

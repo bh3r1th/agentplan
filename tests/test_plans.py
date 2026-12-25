@@ -4,10 +4,10 @@ import pytest
 from conftest import FIXTURES
 from pydantic import ValidationError
 
-from agentplan.discovery import discover
-from agentplan.ir import Plan
-from agentplan.optimize import ModelAlternative, optimize
-from agentplan.runtime import execute_candidate
+from agentplan_aepm.discovery import discover
+from agentplan_aepm.ir import Plan
+from agentplan_aepm.optimize import ModelAlternative, optimize
+from agentplan_aepm.runtime import execute_candidate
 
 
 def test_plan_round_trip_preserves_identity(plan):

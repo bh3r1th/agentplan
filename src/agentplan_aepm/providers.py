@@ -6,7 +6,7 @@ from typing import Protocol
 
 from pydantic import Field, JsonValue
 
-from agentplan.ir import Artifact, Inference, canonical
+from agentplan_aepm.ir import Artifact, Inference, canonical
 
 
 class Usage(Artifact):

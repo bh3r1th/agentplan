@@ -9,7 +9,7 @@ from typing import Annotated
 import networkx as nx
 from pydantic import Field, JsonValue
 
-from agentplan.ir import (
+from agentplan_aepm.ir import (
     Artifact,
     Binding,
     ContextRef,
@@ -21,7 +21,7 @@ from agentplan.ir import (
     canonical,
     digest,
 )
-from agentplan.runtime import (
+from agentplan_aepm.runtime import (
     ExecutionState,
     Runtime,
     _context_digests,

@@ -6,9 +6,9 @@ from time import sleep
 
 from opentelemetry.trace import Tracer
 
-from agentplan.ir import Inference, canonical
-from agentplan.providers import MockProvider, Price
-from agentplan.runtime import Runtime
+from agentplan_aepm.ir import Inference, canonical
+from agentplan_aepm.providers import MockProvider, Price
+from agentplan_aepm.runtime import Runtime
 
 POLICY = {
     "maximum_usd": 500,

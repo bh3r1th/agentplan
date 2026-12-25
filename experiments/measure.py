@@ -5,9 +5,9 @@ from dataclasses import asdict, dataclass, field, replace
 from threading import Lock
 from time import perf_counter
 
-from agentplan.ir import Inference
-from agentplan.runtime import ExecutionError, PreflightError, RunResult, Runtime
-from agentplan.validation import Case
+from agentplan_aepm.ir import Inference
+from agentplan_aepm.runtime import ExecutionError, PreflightError, RunResult, Runtime
+from agentplan_aepm.validation import Case
 
 
 @dataclass

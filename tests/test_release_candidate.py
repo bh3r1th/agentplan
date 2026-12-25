@@ -3,9 +3,9 @@ from dataclasses import replace
 import pytest
 from pydantic import ValidationError
 
-from agentplan import Case, Plan, PreflightError, Registry, Workload, validate
-from agentplan.ir import canonical
-from agentplan.providers import MockProvider
+from agentplan_aepm import Case, Plan, PreflightError, Registry, Workload, validate
+from agentplan_aepm.ir import canonical
+from agentplan_aepm.providers import MockProvider
 from examples.policy_agent import decision
 from experiments import gemini
 
@@ -73,23 +73,36 @@ def test_invalid_workload(plan):
 def test_gemini_budget_and_credentials(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.setattr(gemini, "GeminiProvider", lambda *a, **kw: pytest.fail("unexpected client"))
-    assert gemini.benchmark("example", 1, 4, 1)["max_generations"] == 24
-    for limit in ("0.01", "NaN", "Infinity", "-1"):
+    assert gemini.benchmark("example", 1, 4, 1)["max_generations"] == 48
+    for limit in ("0.3", "0.01", "NaN", "Infinity", "-1"):
         with pytest.raises(ValueError):
             gemini.benchmark("example", 1, 4, limit, live=True)
     with pytest.raises(ValueError, match="GEMINI_API_KEY"):
         gemini.benchmark("example", 1, 4, 1, live=True)
 
 
-def test_gemini_paired_benchmark_offline(monkeypatch):
+def test_gemini_three_arm_benchmark_offline(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-only")
     monkeypatch.setattr(
         gemini, "GeminiProvider", lambda prices, api_key: MockProvider(decision, prices)
     )
+    enforced = []
+    enforce = Registry.enforce
+
+    def observe(self, ref, inputs, config):
+        enforced.append(ref)
+        return enforce(self, ref, inputs, config)
+
+    monkeypatch.setattr(Registry, "enforce", observe)
     result = gemini.benchmark("example", 1, 4, 1, live=True)
     assert result["passed"]
-    for arm in ("baseline", "candidate"):
-        assert len(result["evidence"][arm + "_samples"]) == 12
+    assert len(enforced) == 12
+    assert result["qualification_calls"] == 12
+    assert set(result["evidence"]) == {"original", "manual_static", "aepm"}
+    for arm, rows in result["evidence"].items():
+        assert len(rows) == 12
+        assert all(row["tool_calls"] == (3 if arm == "original" else 2) for row in rows)
+        assert all(row["llm_calls"] == row["count_calls"] == 1 for row in rows)
     assert "test-only" not in str(result)
 
 
@@ -123,3 +136,19 @@ def test_unprofiled_fallback_cannot_bypass_eligibility(plan, cases, runtime_conf
             registry.enforce(
                 primary.ref, {**cases[0].inputs, "category": "x" * 300}, runtime_config
             )
+
+
+def test_failed_gemini_qualification_skips_comparison(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-only")
+    calls = []
+
+    def wrong(config, payload):
+        calls.append(1)
+        return {}
+
+    monkeypatch.setattr(
+        gemini, "GeminiProvider", lambda prices, api_key: MockProvider(wrong, prices)
+    )
+    result = gemini.benchmark("example", 1, 4, 1, live=True)
+    assert not result["qualified"] and not result["passed"]
+    assert "evidence" not in result and len(calls) == 12

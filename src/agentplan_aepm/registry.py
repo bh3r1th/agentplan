@@ -12,8 +12,17 @@ from typing import Literal
 import duckdb
 from pydantic import Field, JsonValue
 
-from agentplan.ir import Artifact, DependencyKind, Name, Plan, PlanRef, Version, canonical, digest
-from agentplan.runtime import (
+from agentplan_aepm.ir import (
+    Artifact,
+    DependencyKind,
+    Name,
+    Plan,
+    PlanRef,
+    Version,
+    canonical,
+    digest,
+)
+from agentplan_aepm.runtime import (
     PreflightError,
     RunResult,
     Runtime,
@@ -23,7 +32,7 @@ from agentplan.runtime import (
     _PreparedRun,
     _snapshot,
 )
-from agentplan.validation import Report, _fallback_passes, policy_violations
+from agentplan_aepm.validation import Report, _fallback_passes, policy_violations
 
 Status = Literal["candidate", "approved", "rejected", "invalidated"]
 

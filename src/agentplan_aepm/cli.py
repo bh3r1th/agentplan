@@ -11,15 +11,15 @@ import networkx as nx
 import typer
 from pydantic import BaseModel, JsonValue, TypeAdapter
 
-from agentplan.compiler import Task, compile_task
-from agentplan.discovery import discover as discover_trace
-from agentplan.ir import Plan, PlanRef
-from agentplan.optimize import ModelAlternative
-from agentplan.optimize import optimize as generate_candidates
-from agentplan.registry import Change, Registry, detect_changes
-from agentplan.runtime import Runtime
-from agentplan.validation import Case, Gates, Report
-from agentplan.validation import validate as benchmark
+from agentplan_aepm.compiler import Task, compile_task
+from agentplan_aepm.discovery import discover as discover_trace
+from agentplan_aepm.ir import Plan, PlanRef
+from agentplan_aepm.optimize import ModelAlternative
+from agentplan_aepm.optimize import optimize as generate_candidates
+from agentplan_aepm.registry import Change, Registry, detect_changes
+from agentplan_aepm.runtime import Runtime
+from agentplan_aepm.validation import Case, Gates, Report
+from agentplan_aepm.validation import validate as benchmark
 
 app = typer.Typer(no_args_is_help=True, help=__doc__, pretty_exceptions_show_locals=False)
 ArtifactType = TypeVar("ArtifactType", bound=BaseModel)

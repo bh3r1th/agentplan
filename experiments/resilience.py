@@ -4,12 +4,12 @@ import json
 from dataclasses import dataclass, replace
 from time import perf_counter
 
-from agentplan.ir import Plan
-from agentplan.optimize import optimize
-from agentplan.providers import MockProvider, Price
-from agentplan.registry import Registry, detect_changes, refresh
-from agentplan.runtime import ExecutionError, ExecutionState, execute_candidate
-from agentplan.validation import Case, validate
+from agentplan_aepm.ir import Plan
+from agentplan_aepm.optimize import optimize
+from agentplan_aepm.providers import MockProvider, Price
+from agentplan_aepm.registry import Registry, detect_changes, refresh
+from agentplan_aepm.runtime import ExecutionError, ExecutionState, execute_candidate
+from agentplan_aepm.validation import Case, validate
 from examples.policy_agent import POLICY, decision
 from experiments.compare import GATES, manual_static, model_config
 from experiments.measure import Meter, measure
