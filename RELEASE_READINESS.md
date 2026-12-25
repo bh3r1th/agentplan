@@ -1,6 +1,6 @@
 # AgentPlan v0.1.0 release readiness
 
-**GO for experimental OSS evaluation. Public release remains on hold.** Local checks passed for the renamed package. Verify all four hosted jobs against the exact candidate SHA before any release decision. Publication requires separate maintainer authorization. This evaluation covers bounded offline workflows. It establishes no production suitability, research novelty or live-provider performance.
+**Published for experimental OSS evaluation.** [GitHub release](https://github.com/bh3r1th/agentplan/releases/tag/v0.1.0) and [PyPI 0.1.0](https://pypi.org/project/agentplan-aepm/0.1.0/) use the frozen commit `b21a1099856db55c18a9375f6c0daa21bb2c2abd`. The [publication job](https://github.com/bh3r1th/agentplan/actions/runs/51817904666) checked both SHA-256 hashes before uploading. Both downloaded PyPI files matched the reviewed builds. The published wheel passed a clean Python 3.12 import, version, CLI and offline quickstart check. Benchmarks are synthetic. Live Gemini performance and production suitability remain unverified.
 
 ## Candidate audit
 
@@ -12,7 +12,7 @@ The finalization pass started from `19b0796` on `main`. It changes Python and sh
 | Workload eligibility | **Implemented.** Optional canonical input size and category checks run before dispatch. Profiled primaries require profiled fallbacks. Independent approval, evidence, policy, context, dependency and eligibility checks apply. The input is captured once for both admission attempts. No post-dispatch retry. |
 | Workload monitoring | **Implemented.** Trusted single-sample or categorical window signals invalidate only the affected revision and queue a deduplicated job. Fresh requalification must cover each representative input digest. The host supplies windows, thresholds and reviewed labels. This cannot detect arbitrary semantic changes or bound tool outputs. [API](docs/api.md#workload-eligibility-and-monitoring) |
 | Gemini | The [dry run](docs/release-evidence/gemini-dry-run.json) budgets 12 qualification generations and 36 held-out generations. The example estimate is $0.393216 at illustrative rates. Offline tests verify original serial, manually optimized and registry-enforced paths, including refusal after failed qualification. No authorized credentials or spending controls were available. No Gemini spend or live results are reported. |
-| Hosted CI | [Run 51812869869](https://github.com/bh3r1th/agentplan/actions/runs/51812869869) passed on the predecessor `19b0796`. At freeze, the new revision awaits its own [GitHub Actions run](https://github.com/bh3r1th/agentplan/actions/workflows/ci.yml). Match the run head SHA to the candidate commit and check the distribution job and all three Python jobs. Post-push results belong to the run record so adding evidence does not change the tested SHA. |
+| Hosted CI | All four jobs passed on the [frozen commit](https://github.com/bh3r1th/agentplan/actions/runs/51813593267) and [release tag](https://github.com/bh3r1th/agentplan/actions/runs/51817161152). |
 
 ## Current verification
 

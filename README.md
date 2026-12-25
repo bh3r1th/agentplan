@@ -6,9 +6,23 @@ See the [independent v0.1.0 release review](RELEASE_READINESS.md) for the curren
 
 AgentPlan manages versioned execution plans for AI agents. It borrows the baseline and approval workflow from SQL Plan Management. Evaluate changes to tool execution, context and model settings together, then enforce the revisions that satisfy quality and operational constraints.
 
+## Install from PyPI
+
+Use Python 3.11–3.13 in a fresh virtual environment.
+
+```sh
+python -m pip install agentplan-aepm==0.1.0
+python -c "import agentplan_aepm; print(agentplan_aepm.__version__)"
+agentplan-aepm --help
+```
+
+[PyPI package](https://pypi.org/project/agentplan-aepm/0.1.0/) · [Release files and checksums](https://github.com/bh3r1th/agentplan/releases/tag/v0.1.0)
+
+Benchmarks are synthetic. Live Gemini performance remains unverified. Production suitability has not been established.
+
 ## Quickstart
 
-From this checkout with Python 3.11 or later and uv, run either example without credentials. The distribution is `agentplan-aepm`. Use the checkout or install the local wheel in an isolated environment with `uv pip install dist/agentplan_aepm-0.1.0-py3-none-any.whl`. Import `agentplan_aepm` in Python and run `agentplan-aepm` in the shell. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
+From this checkout with Python 3.11 or later and uv, run either example without credentials. Examples are included in the source archive. The PyPI name `agentplan` currently belongs to a [different project](https://pypi.org/project/agentplan/).
 
 ```sh
 uv run --locked python -m examples.quickstart

@@ -1,0 +1,29 @@
+name: Verify published AEPM v0.1.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-pypi.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify the public install and run the tagged example
+        run: |
+          git init source
+          git -C source fetch --depth=1 https://github.com/bh3r1th/agentplan.git refs/tags/v0.1.0
+          test "$(git -C source rev-parse 'FETCH_HEAD^{commit}')" = b21a1099856db55c18a9375f6c0daa21bb2c2abd
+          git -C source checkout --detach FETCH_HEAD
+          python3 -m venv clean
+          source clean/bin/activate
+          python -m pip install agentplan-aepm==0.1.0
+          python -m pip check
+          python -c "import agentplan_aepm; assert agentplan_aepm.__version__ == '0.1.0'"
+          agentplan-aepm --help
+          cd source
+          python -m examples.quickstart
